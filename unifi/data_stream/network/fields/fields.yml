@@ -1,0 +1,117 @@
+- name: unifi
+  type: group
+  fields:
+    - name: device
+      type: group
+      description: The access point or switch the client is connected to.
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the UniFi device.
+        - name: ip
+          type: ip
+          description: IP address of the UniFi device.
+        - name: mac
+          type: keyword
+          description: MAC address of the UniFi device.
+        - name: model
+          type: keyword
+          description: Model of the UniFi device, such as U6-Pro.
+        - name: version
+          type: keyword
+          description: Firmware version of the UniFi device.
+        - name: port
+          type: long
+          description: Switch port number, for wired clients.
+    - name: last_device
+      type: group
+      description: The access point or switch the client was last connected to, on roams and disconnects.
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the UniFi device.
+        - name: ip
+          type: ip
+          description: IP address of the UniFi device.
+        - name: mac
+          type: keyword
+          description: MAC address of the UniFi device.
+        - name: model
+          type: keyword
+          description: Model of the UniFi device, such as U6-Pro.
+        - name: version
+          type: keyword
+          description: Firmware version of the UniFi device.
+        - name: port
+          type: long
+          description: Switch port number, for wired clients.
+    - name: link_speed
+      type: keyword
+      description: Link speed of a wired client, such as GbE.
+    - name: network.subnet
+      type: keyword
+      description: Subnet of the network the client is on.
+    - name: wifi
+      type: group
+      fields:
+        - name: ssid
+          type: keyword
+          description: WiFi network name (SSID).
+        - name: band
+          type: keyword
+          description: Radio band as reported by UniFi, such as na (5 GHz) or ng (2.4 GHz).
+        - name: channel
+          type: long
+          description: WiFi channel.
+        - name: channel_width
+          type: long
+          description: Channel width in MHz.
+        - name: rssi
+          type: long
+          description: Client signal strength in dBm.
+        - name: auth_method
+          type: keyword
+          description: Authentication method, such as wpapsk.
+        - name: airtime_utilization
+          type: long
+          description: Airtime utilization reported on disconnect, as a percentage.
+        - name: interference
+          type: long
+          description: Interference reported on disconnect, as a percentage.
+        - name: last
+          type: group
+          description: Radio values before a roam or disconnect.
+          fields:
+            - name: band
+              type: keyword
+              description: Previous radio band.
+            - name: channel
+              type: long
+              description: Previous channel.
+            - name: channel_width
+              type: long
+              description: Previous channel width in MHz.
+            - name: rssi
+              type: long
+              description: Previous signal strength in dBm.
+    - name: vpn
+      type: group
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the VPN server or client configuration.
+        - name: type
+          type: keyword
+          description: VPN type, such as WIREGUARD_SERVER.
+        - name: server_address
+          type: ip
+          description: Public address of the VPN server.
+        - name: subnet
+          type: keyword
+          description: Subnet assigned to VPN clients.
+        - name: client_ip
+          type: ip
+          description: Tunnel IP address assigned to the VPN client.
+    - name: access_method
+      type: keyword
+      description: How an admin accessed UniFi Network on Audit events, such as web.

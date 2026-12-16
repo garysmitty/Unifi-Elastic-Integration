@@ -1,0 +1,121 @@
+---
+description: >-
+  Maps UniFi Network VPN events. Called by the default pipeline after it has parsed the
+  event, with VPN-specific extension keys in unifi.extensions.
+processors:
+  - rename:
+      tag: rename_unifi_vpn_name
+      field: unifi.extensions.UNIFIvpnName
+      target_field: unifi.vpn.name
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_vpn_type
+      field: unifi.extensions.UNIFIvpnType
+      target_field: unifi.vpn.type
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_vpn_subnet
+      field: unifi.extensions.UNIFIvpnSubnet
+      target_field: unifi.vpn.subnet
+      ignore_missing: true
+  - convert:
+      tag: convert_unifi_client_ip
+      field: unifi.extensions.UNIFIclientIp
+      target_field: unifi.vpn.client_ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_unifi_client_ip
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_unifi_client_ip
+      field: unifi.extensions.UNIFIclientIp
+      ignore_missing: true
+  - convert:
+      tag: convert_unifi_vpn_server_address
+      field: unifi.extensions.UNIFIvpnServerAddress
+      target_field: unifi.vpn.server_address
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_unifi_vpn_server_address
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_unifi_vpn_server_address
+      field: unifi.extensions.UNIFIvpnServerAddress
+      ignore_missing: true
+  - set:
+      tag: set_destination_ip
+      field: destination.ip
+      copy_from: unifi.vpn.server_address
+      ignore_empty_value: true
+
+  - script:
+      tag: script_network_protocol
+      lang: painless
+      description: Derive network.protocol from the VPN type, e.g. WIREGUARD_SERVER -> wireguard.
+      if: ctx.unifi?.vpn?.type instanceof String && ctx.unifi.vpn.type != ''
+      source: |
+        if (ctx.network == null) { ctx.network = [:]; }
+        ctx.network.protocol = ctx.unifi.vpn.type.splitOnToken('_')[0].toLowerCase();
+
+  # Categorization.
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: [network, session]
+      allow_duplicates: false
+  - append:
+      tag: append_event_type_start
+      field: event.type
+      value: [connection, start]
+      allow_duplicates: false
+      if: ctx.event?.code == '520'
+  - append:
+      tag: append_event_type_end
+      field: event.type
+      value: [connection, end]
+      allow_duplicates: false
+      if: ctx.event?.code == '521'
+  - append:
+      tag: append_event_type_info
+      field: event.type
+      value: info
+      if: ctx.event?.type == null
+
+  - append:
+      tag: append_related_ip_destination
+      field: related.ip
+      value: '{{{destination.ip}}}'
+      allow_duplicates: false
+      if: ctx.destination?.ip != null
+  - append:
+      tag: append_related_ip_client
+      field: related.ip
+      value: '{{{unifi.vpn.client_ip}}}'
+      allow_duplicates: false
+      if: ctx.unifi?.vpn?.client_ip != null
+
+  # Cleanup.
+  - remove:
+      tag: remove_empty_extensions
+      field: unifi.extensions
+      if: ctx.unifi?.extensions instanceof Map && ctx.unifi.extensions.isEmpty()
+  - set:
+      tag: set_pipeline_error_kind
+      field: event.kind
+      value: pipeline_error
+      if: ctx.error?.message != null
+on_failure:
+  - append:
+      tag: append_error_message
+      field: error.message
+      value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - set:
+      tag: set_event_kind_pipeline_error
+      field: event.kind
+      value: pipeline_error

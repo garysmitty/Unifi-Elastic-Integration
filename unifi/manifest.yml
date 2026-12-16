@@ -1,0 +1,41 @@
+format_version: 3.7.1
+name: unifi
+title: "Unifi"
+version: 0.0.1
+source:
+  license: "Elastic-2.0"
+description: "Collect syslogs from Unifi devices"
+type: integration
+categories:
+  - custom
+  - network
+  - security
+conditions:
+  kibana:
+    version: "^9.5.6"
+  elastic:
+    subscription: "basic"
+screenshots:
+  - src: /img/sample-screenshot.png
+    title: Sample screenshot
+    size: 600x600
+    type: image/png
+icons:
+  - src: /img/logo.svg
+    title: Unifi logo
+    size: 32x32
+    type: image/svg+xml
+policy_templates:
+  - name: Unifi
+    title: UniFi
+    description: Collect UniFi Network, UniFi OS and UniFi Protect events sent over syslog.
+    inputs:
+      - type: udp
+        title: Collect UniFi syslogs logs via UDP
+        description: Receive UniFi Network, UniFi OS and UniFi Protect syslog messages over UDP.
+      - type: tcp
+        title: Collect UniFi syslogs logs via TCP
+        description: Receive UniFi Network, UniFi OS and UniFi Protect syslog messages over TCP.
+owner:
+  github: garysmitty
+  type: community

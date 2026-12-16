@@ -1,0 +1,11 @@
+<14>Dec 16 18:18:34 Example-Gateway Example-Gateway ubios-udapi-server[1338]: config-migrate-helper: Migrated config is valid
+<30>Dec 16 18:18:52 Example-Gateway Example-Gateway earlyoom[923]: mem avail:  1734 of  3946 MiB (43.96%), swap free: 1812 of 1973 MiB (91.84%)
+<30>Dec 16 18:18:53 Example-Gateway Example-Gateway dnsmasq-dhcp[2326757]: DHCPREQUEST(br0) 192.168.1.137 00:00:5e:00:53:31
+<4>Dec 16 18:18:44 U6-Lite 00005e005301,U6-Lite-6.7.63+15909: kernel: [58511.340465] StaTXRetryBurstPeriodicExec: rai3 [00:00:5e:00:53:32] tx_attempts=1455378/1455381, tx_retries=399597/399599, rssi=-65/-63, last_tx_rate=34649, burst_ratio=50/66, burst_count=3
+<30>Dec 16 18:18:36 PrimarySwitch 00005e005303,USW-48-PoE-7.6.11+17272: mcad: mcad[487]: ace_reporter.notify_bg_done_async_cb(): [notify-bg-provision-done] pending_cfgtimeout=0
+<14>Dec 16 18:23:32 U6-Lite 00005e005301,U6-Lite-6.7.63+15909: : wevent[3578]: wevent.ubnt_custom_event(): EVENT_STA_JOIN rai3: 00:00:5e:00:53:33 / 12
+<13>Dec 16 18:19:04 2ndFloorAP 00005e005302,U6-Pro-8.8.16+20189: syswrapper[9272][5313]: [state_reload][eth -> eth] down up up
+<29>Dec 16 18:18:38 DeviceBridge 00005e005304,UDB-6.5.87+14874: /sbin/sysmon[2268]: Found Backup1 on[1] ...
+<14>Dec 16 18:18:47 2ndFloorAP 00005e005302,U6-Pro-8.8.16+20189: stahtd[4563]: [STA-TRACKER].stahtd_dump_event(): {"op":"event","message_type":"STA_ASSOC_TRACKER","event_type":"dns timeout","mac":"00:00:5e:00:53:34","vap":"wifi1ap2","assoc_status":"0","dns_timeouts": "2"}
+<14>Dec 17 02:30:00 example-host test: hello from a syslog test
+<14>Dec 17 02:30:00 example-host a line without a program tag

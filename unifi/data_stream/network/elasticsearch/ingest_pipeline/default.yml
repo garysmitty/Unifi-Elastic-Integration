@@ -1,0 +1,398 @@
+---
+description: >-
+  Parses UniFi CEF events and plain syslog lines from UniFi devices. Category-specific
+  extension keys are mapped by the vpn and client pipelines. UniFi OS and UniFi Protect
+  events are rerouted to the unifi.os and unifi.protect data streams, whose pipelines map
+  their extension keys.
+processors:
+  - set:
+      tag: set_ecs_version
+      field: ecs.version
+      value: '8.17.0'
+  - rename:
+      tag: rename_message_to_event_original
+      field: message
+      target_field: event.original
+      ignore_missing: true
+      if: ctx.event?.original == null
+  - remove:
+      tag: remove_message
+      field: message
+      ignore_missing: true
+      if: ctx.event?.original != null
+  - set:
+      tag: set_event_kind
+      field: event.kind
+      value: event
+
+  # Syslog framing (optional) and CEF header, or a plain syslog line from a UniFi device.
+  - grok:
+      tag: grok_cef_header
+      field: event.original
+      pattern_definitions:
+        CEF_FIELD: '(?:[^|\\]|\\.)*'
+      patterns:
+        - '^\s*(?:<%{NONNEGINT:log.syslog.priority:long}>)?%{DATA:_tmp.syslog_header}CEF:%{NONNEGINT:_tmp.cef_version}\|%{CEF_FIELD:observer.vendor}\|%{CEF_FIELD:observer.product}\|%{CEF_FIELD:observer.version}\|%{CEF_FIELD:event.code}\|%{CEF_FIELD:_tmp.cef_name}\|%{CEF_FIELD:_tmp.cef_severity}\|%{GREEDYDATA:_tmp.extension}$'
+        - '^\s*<%{NONNEGINT:log.syslog.priority:long}>%{SYSLOGTIMESTAMP} %{SYSLOGHOST:log.syslog.hostname} %{GREEDYDATA:_tmp.syslog_msg}$'
+
+  # Plain syslog. Access points and switches tag lines with "<mac>,<model>-<firmware>:", the gateway
+  # repeats its hostname. Some programs log as "prog: prog[pid]:", ": prog[pid]:" or "prog[pid][tid]:".
+  # shortcut: @timestamp stays the agent's receive time, as the syslog timestamp has no year or timezone; parse it if a timezone setting is added.
+  - grok:
+      tag: grok_syslog_program
+      field: _tmp.syslog_msg
+      pattern_definitions:
+        DEVICE: '(?<_tmp.device_mac>[0-9A-Fa-f]{12}),(?<_tmp.device_model>.+?)-(?<_tmp.device_version>\d+(?:\.\d+)+(?:\+\d+)?):'
+        PROG_PID: '(?:%{PROG}: |: )?%{PROG:process.name}\[%{POSINT:process.pid:long}\](?:\[\d+\])*:'
+      patterns:
+        - '^%{DEVICE} %{PROG_PID} %{GREEDYDATA:message}$'
+        - '^%{DEVICE} %{PROG:process.name}: %{GREEDYDATA:message}$'
+        - '^(?:%{SYSLOGHOST} )?%{PROG_PID} %{GREEDYDATA:message}$'
+        - '^(?:%{SYSLOGHOST} )?%{PROG:process.name}: %{GREEDYDATA:message}$'
+      if: ctx._tmp?.syslog_msg != null
+      ignore_failure: true
+  - set:
+      tag: set_message_syslog
+      field: message
+      copy_from: _tmp.syslog_msg
+      if: ctx._tmp?.syslog_msg != null && ctx.message == null
+  - set:
+      tag: set_observer_hostname
+      field: observer.hostname
+      copy_from: log.syslog.hostname
+      if: ctx._tmp?.syslog_msg != null && ctx.log?.syslog?.hostname != null
+  - script:
+      tag: script_device_tag
+      lang: painless
+      description: Map the device tag to observer fields, with the MAC in ECS format, e.g. d021f98f4aa1 -> D0-21-F9-8F-4A-A1.
+      if: ctx._tmp?.device_mac != null
+      source: |
+        String m = ctx._tmp.device_mac.toUpperCase();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 12; i += 2) {
+          if (i > 0) { sb.append('-'); }
+          sb.append(m.substring(i, i + 2));
+        }
+        ctx.observer.mac = [sb.toString()];
+        ctx.observer.vendor = 'Ubiquiti';
+        ctx.observer.product = ctx._tmp.device_model;
+        ctx.observer.version = ctx._tmp.device_version;
+  - grok:
+      tag: grok_syslog_hostname
+      field: _tmp.syslog_header
+      patterns:
+        # UniFi Protect sends the console name, which may contain spaces, as the hostname.
+        - '^(?:%{SYSLOGTIMESTAMP}|%{TIMESTAMP_ISO8601})\s+(?<log.syslog.hostname>\S.*?)\s*$'
+      if: ctx._tmp?.syslog_header != null && ctx._tmp.syslog_header.trim() != ''
+      ignore_failure: true
+  - convert:
+      tag: convert_cef_severity
+      field: _tmp.cef_severity
+      target_field: event.severity
+      type: long
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_cef_severity
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - script:
+      tag: script_event_action
+      lang: painless
+      description: Derive event.action from the CEF event name, e.g. "VPN Client Connected" -> "vpn-client-connected".
+      if: ctx._tmp?.cef_name != null
+      source: |
+        ctx.event.action = ctx._tmp.cef_name.trim().toLowerCase().replaceAll(/\s+/, m -> '-');
+
+  # CEF extension: space-separated key=value pairs where values may themselves contain spaces.
+  - kv:
+      tag: kv_cef_extension
+      field: _tmp.extension
+      target_field: _tmp.ext
+      field_split: '\s+(?=[A-Za-z0-9_]+=)'
+      value_split: '='
+      trim_value: ' '
+      ignore_missing: true
+  - script:
+      tag: script_cef_unescape
+      lang: painless
+      description: Unescape CEF extension values and drop empty ones.
+      if: ctx._tmp?.ext instanceof Map
+      source: |
+        ctx._tmp.ext.values().removeIf(v -> v instanceof String && v.trim().isEmpty());
+        for (def e : ctx._tmp.ext.entrySet()) {
+          if (e.getValue() instanceof String) {
+            String v = e.getValue();
+            if (v.indexOf('\\') >= 0) {
+              StringBuilder sb = new StringBuilder();
+              for (int i = 0; i < v.length(); i++) {
+                char c = v.charAt(i);
+                if (c == (char) '\\' && i + 1 < v.length()) {
+                  char n = v.charAt(++i);
+                  if (n == (char) 'n') { sb.append((char) 10); }
+                  else if (n == (char) 'r') { sb.append((char) 13); }
+                  else { sb.append(n); }
+                } else {
+                  sb.append(c);
+                }
+              }
+              e.setValue(sb.toString());
+            }
+          }
+        }
+
+  # Keys common to all UniFi categories.
+  - date:
+      tag: date_unifi_utc_time
+      field: _tmp.ext.UNIFIutcTime
+      target_field: '@timestamp'
+      formats:
+        - ISO8601
+      if: ctx._tmp?.ext?.UNIFIutcTime != null
+      on_failure:
+        - append:
+            tag: append_error_message_date_unifi_utc_time
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_unifi_utc_time
+      field: _tmp.ext.UNIFIutcTime
+      ignore_missing: true
+  - rename:
+      tag: rename_msg
+      field: _tmp.ext.msg
+      target_field: message
+      ignore_missing: true
+  - rename:
+      tag: rename_reason
+      field: _tmp.ext.reason
+      target_field: event.reason
+      ignore_missing: true
+  - rename:
+      tag: rename_device_outbound_interface
+      field: _tmp.ext.deviceOutboundInterface
+      target_field: observer.egress.interface.name
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_client_ip_spelling
+      description: UniFi documents both UNIFIclientIP and UNIFIclientIp; normalise to the latter for the category pipelines.
+      field: _tmp.ext.UNIFIclientIP
+      target_field: _tmp.ext.UNIFIclientIp
+      ignore_missing: true
+      if: ctx._tmp?.ext?.UNIFIclientIp == null
+  - convert:
+      tag: convert_src
+      field: _tmp.ext.src
+      target_field: source.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_src
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_src
+      field: _tmp.ext.src
+      ignore_missing: true
+  - rename:
+      tag: rename_suser
+      field: _tmp.ext.suser
+      target_field: user.name
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_admin
+      field: _tmp.ext.UNIFIadmin
+      target_field: user.name
+      ignore_missing: true
+      if: ctx.user?.name == null
+  - rename:
+      tag: rename_unifi_access_method
+      field: _tmp.ext.UNIFIaccessMethod
+      target_field: unifi.access_method
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_category
+      field: _tmp.ext.UNIFIcategory
+      target_field: unifi.category
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_host
+      field: _tmp.ext.UNIFIhost
+      target_field: observer.name
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_wan_id
+      field: _tmp.ext.UNIFIwanId
+      target_field: unifi.wan_id
+      ignore_missing: true
+  - script:
+      tag: script_duration
+      lang: painless
+      description: >-
+        Convert UNIFIduration, such as "9h 28m" or "11m 25s", to event.duration in nanoseconds, and set
+        event.end to @timestamp and event.start to @timestamp minus the duration. UniFi rounds durations,
+        so event.start is approximate. An unparseable value is left in unifi.extensions.
+      if: ctx._tmp?.ext?.UNIFIduration instanceof String
+      source: |
+        def m = /(\d+)\s*([dhms])/.matcher(ctx._tmp.ext.UNIFIduration);
+        long seconds = 0;
+        boolean found = false;
+        while (m.find()) {
+          found = true;
+          long n = Long.parseLong(m.group(1));
+          String u = m.group(2);
+          if (u == 'd') { seconds += n * 86400L; }
+          else if (u == 'h') { seconds += n * 3600L; }
+          else if (u == 'm') { seconds += n * 60L; }
+          else { seconds += n; }
+        }
+        if (!found) { return; }
+        ctx.event.duration = seconds * 1000000000L;
+        def ts = ctx['@timestamp'];
+        if (ts instanceof String) {
+          ZonedDateTime end = ZonedDateTime.parse(ts);
+          ctx.event.end = ts;
+          ctx.event.start = end.minusSeconds(seconds).format(DateTimeFormatter.ISO_INSTANT);
+        }
+        ctx._tmp.ext.remove('UNIFIduration');
+  - script:
+      tag: script_usage_bytes
+      lang: painless
+      description: >-
+        Convert UNIFIusageUp and UNIFIusageDown, such as "193.10 MB", to source.bytes and destination.bytes.
+        UniFi reports usage from the client's point of view, so the client is the source. UniFi is assumed
+        to use binary (1024-based) units. An unparseable value is left in unifi.extensions.
+      if: ctx._tmp?.ext?.UNIFIusageUp != null || ctx._tmp?.ext?.UNIFIusageDown != null
+      params:
+        units:
+          B: 1
+          KB: 1024
+          MB: 1048576
+          GB: 1073741824
+          TB: 1099511627776
+      source: |
+        long toBytes(def s, Map units) {
+          if (!(s instanceof String)) { return -1L; }
+          def m = /^\s*([0-9]+(?:\.[0-9]+)?)\s*([KMGT]?)i?B\s*$/i.matcher(s);
+          if (!m.matches()) { return -1L; }
+          def mult = units.get(m.group(2).toUpperCase() + 'B');
+          return Math.round(Double.parseDouble(m.group(1)) * ((Number) mult).doubleValue());
+        }
+        long up = toBytes(ctx._tmp.ext.UNIFIusageUp, params.units);
+        long down = toBytes(ctx._tmp.ext.UNIFIusageDown, params.units);
+        if (up >= 0) {
+          if (ctx.source == null) { ctx.source = [:]; }
+          ctx.source.bytes = up;
+          ctx._tmp.ext.remove('UNIFIusageUp');
+        }
+        if (down >= 0) {
+          if (ctx.destination == null) { ctx.destination = [:]; }
+          ctx.destination.bytes = down;
+          ctx._tmp.ext.remove('UNIFIusageDown');
+        }
+        if (up >= 0 && down >= 0) {
+          if (ctx.network == null) { ctx.network = [:]; }
+          ctx.network.bytes = up + down;
+        }
+
+  # Enrichment.
+  - geoip:
+      tag: geoip_source_ip
+      field: source.ip
+      target_field: source.geo
+      ignore_missing: true
+  - geoip:
+      tag: geoip_source_as
+      database_file: GeoLite2-ASN.mmdb
+      field: source.ip
+      target_field: source.as
+      properties:
+        - asn
+        - organization_name
+      ignore_missing: true
+  - rename:
+      tag: rename_source_as_asn
+      field: source.as.asn
+      target_field: source.as.number
+      ignore_missing: true
+  - rename:
+      tag: rename_source_as_organization_name
+      field: source.as.organization_name
+      target_field: source.as.organization.name
+      ignore_missing: true
+  - append:
+      tag: append_related_ip_source
+      field: related.ip
+      value: '{{{source.ip}}}'
+      allow_duplicates: false
+      if: ctx.source?.ip != null
+  - append:
+      tag: append_related_user
+      field: related.user
+      value: '{{{user.name}}}'
+      allow_duplicates: false
+      if: ctx.user?.name != null
+  - append:
+      tag: append_related_hosts
+      field: related.hosts
+      value: '{{{observer.name}}}'
+      allow_duplicates: false
+      if: ctx.observer?.name != null
+  - append:
+      tag: append_related_hosts_observer_hostname
+      field: related.hosts
+      value: '{{{observer.hostname}}}'
+      allow_duplicates: false
+      if: ctx.observer?.hostname != null
+
+  # Remaining (category-specific) extension keys are mapped by the category pipelines, or by the
+  # pipeline of the data stream the event is rerouted to. Unmapped keys are kept in unifi.extensions.
+  - rename:
+      tag: rename_extensions
+      field: _tmp.ext
+      target_field: unifi.extensions
+      if: ctx._tmp?.ext instanceof Map && !ctx._tmp.ext.isEmpty()
+  - remove:
+      tag: remove_tmp
+      field: _tmp
+      ignore_missing: true
+  - pipeline:
+      tag: pipeline_vpn
+      name: '{{ IngestPipeline "vpn" }}'
+      if: ctx.unifi?.category == 'VPN'
+  - pipeline:
+      tag: pipeline_client
+      name: '{{ IngestPipeline "client" }}'
+      if: ctx.unifi?.category == 'Client Devices'
+
+  # Cleanup. UniFi OS and UniFi Protect events are then rerouted by routing_rules.yml, which
+  # Fleet appends to this pipeline as reroute processors.
+  - remove:
+      tag: remove_event_original
+      field: event.original
+      ignore_missing: true
+      if: ctx.tags == null || !ctx.tags.contains('preserve_original_event')
+  - set:
+      tag: set_pipeline_error_kind
+      field: event.kind
+      value: pipeline_error
+      if: ctx.error?.message != null
+on_failure:
+  - append:
+      tag: append_error_message
+      field: error.message
+      value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - set:
+      tag: set_event_kind_pipeline_error
+      field: event.kind
+      value: pipeline_error
+  - append:
+      tag: append_tags_preserve_original_event
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
+  - remove:
+      tag: remove_tmp_on_failure
+      field: _tmp
+      ignore_missing: true

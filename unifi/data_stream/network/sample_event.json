@@ -1,0 +1,94 @@
+{
+    "@timestamp": "2026-12-16T18:36:21.124Z",
+    "data_stream": {
+        "dataset": "unifi.network",
+        "namespace": "default",
+        "type": "logs"
+    },
+    "ecs": {
+        "version": "8.17.0"
+    },
+    "event": {
+        "action": "wifi-client-connected",
+        "category": [
+            "network",
+            "session"
+        ],
+        "code": "400",
+        "kind": "event",
+        "severity": 1,
+        "type": [
+            "connection",
+            "start"
+        ],
+        "dataset": "unifi.network",
+        "module": "unifi"
+    },
+    "host": {
+        "hostname": "iPhone",
+        "ip": [
+            "192.168.1.64"
+        ],
+        "mac": [
+            "00-00-5E-00-53-12"
+        ],
+        "name": "iPhone 53:12"
+    },
+    "input": {
+        "type": "udp"
+    },
+    "message": "iPhone 53:12 connected to Example WiFi on 2nd Floor AP. Connection Info: Ch. 40 (5 GHz, 80 MHz), -51 dBm. IP: 192.168.1.64",
+    "network": {
+        "name": "Default",
+        "vlan": {
+            "id": "1"
+        }
+    },
+    "observer": {
+        "name": "Example Gateway",
+        "product": "UniFi Network",
+        "vendor": "Ubiquiti",
+        "version": "11.1.61"
+    },
+    "related": {
+        "hosts": [
+            "Example Gateway",
+            "iPhone 53:12",
+            "iPhone",
+            "2nd Floor AP"
+        ],
+        "ip": [
+            "192.168.1.64",
+            "192.168.4.153"
+        ]
+    },
+    "source": {
+        "ip": "192.168.1.64",
+        "mac": "00-00-5E-00-53-12"
+    },
+    "tags": [
+        "forwarded",
+        "unifi"
+    ],
+    "unifi": {
+        "category": "Client Devices",
+        "device": {
+            "ip": "192.168.4.153",
+            "mac": "00-00-5E-00-53-02",
+            "model": "U6-Pro",
+            "name": "2nd Floor AP",
+            "version": "8.8.16"
+        },
+        "network": {
+            "subnet": "192.168.1.0/24"
+        },
+        "wifi": {
+            "auth_method": "wpapsk",
+            "band": "na",
+            "channel": 40,
+            "channel_width": 80,
+            "rssi": -51,
+            "ssid": "Example WiFi"
+        }
+    }
+}

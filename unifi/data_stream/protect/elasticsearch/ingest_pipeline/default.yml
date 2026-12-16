@@ -1,0 +1,73 @@
+---
+description: >-
+  Maps UniFi Protect events. Events arrive already parsed by the unifi.network pipeline,
+  which reroutes them here, with Protect extension keys in unifi.extensions.
+processors:
+  - date:
+      tag: date_protect_timestamp
+      field: unifi.extensions.timestamp
+      target_field: '@timestamp'
+      formats:
+        - UNIX_MS
+      if: ctx.unifi?.extensions?.timestamp != null
+      on_failure:
+        - append:
+            tag: append_error_message_date_protect_timestamp
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - rename:
+      tag: rename_event_id
+      field: unifi.extensions.eventId
+      target_field: event.id
+      ignore_missing: true
+  - rename:
+      tag: rename_event_type
+      field: unifi.extensions.eventType
+      target_field: unifi.protect.event_type
+      ignore_missing: true
+  # severity and category repeat the CEF header severity and UNIFIcategory.
+  - remove:
+      tag: remove_duplicate_extensions
+      field:
+        - unifi.extensions.timestamp
+        - unifi.extensions.severity
+        - unifi.extensions.category
+      ignore_missing: true
+      if: ctx.error?.message == null
+  - script:
+      tag: script_unquote_message
+      lang: painless
+      description: Protect quotes msg, e.g. "Front Door has recorded motion.".
+      if: ctx.message instanceof String && ctx.message.length() > 1 && ctx.message.startsWith('"') && ctx.message.endsWith('"')
+      source: ctx.message = ctx.message.substring(1, ctx.message.length() - 1);
+  - set:
+      tag: set_observer_name
+      field: observer.name
+      copy_from: log.syslog.hostname
+      if: ctx.observer?.name == null && ctx.log?.syslog?.hostname != null
+  - append:
+      tag: append_related_hosts
+      field: related.hosts
+      value: '{{{observer.name}}}'
+      allow_duplicates: false
+      if: ctx.observer?.name != null
+
+  # Cleanup.
+  - remove:
+      tag: remove_empty_extensions
+      field: unifi.extensions
+      if: ctx.unifi?.extensions instanceof Map && ctx.unifi.extensions.isEmpty()
+  - set:
+      tag: set_pipeline_error_kind
+      field: event.kind
+      value: pipeline_error
+      if: ctx.error?.message != null
+on_failure:
+  - append:
+      tag: append_error_message
+      field: error.message
+      value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - set:
+      tag: set_event_kind_pipeline_error
+      field: event.kind
+      value: pipeline_error

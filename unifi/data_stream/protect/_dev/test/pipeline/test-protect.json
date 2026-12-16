@@ -1,0 +1,86 @@
+{
+    "events": [
+        {
+            "data_stream": {
+                "dataset": "unifi.protect",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "action": "motion",
+                "code": "2159",
+                "kind": "event",
+                "original": "Dec 16 19:29:53 Example Security CEF:0|Ubiquiti|UniFi Protect|7.4.118|2159|motion|3|UNIFIcategory=detection eventId=01a2820c-64e9-7254-9c38-95a1985baedf eventType=motion category=detection severity=3 timestamp=1797478176486 msg=\"Front Door has recorded motion.\"",
+                "severity": 3
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example Security"
+                }
+            },
+            "message": "\"Front Door has recorded motion.\"",
+            "observer": {
+                "product": "UniFi Protect",
+                "vendor": "Ubiquiti",
+                "version": "7.4.118"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "unifi": {
+                "category": "detection",
+                "extensions": {
+                    "category": "detection",
+                    "eventId": "01a2820c-64e9-7254-9c38-95a1985baedf",
+                    "eventType": "motion",
+                    "severity": "3",
+                    "timestamp": "1797478176486"
+                }
+            }
+        },
+        {
+            "data_stream": {
+                "dataset": "unifi.protect",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "action": "smartdetectzone",
+                "code": "2161",
+                "kind": "event",
+                "original": "Dec 16 19:29:50 Example Security CEF:0|Ubiquiti|UniFi Protect|7.4.118|2161|smartDetectZone|3|UNIFIcategory=detection eventId=01a2820c-779f-75e1-8877-427b3d7b6ab2 eventType=smartDetectZone category=detection severity=3 timestamp=1797478182564 msg=\"Front Door has recorded a vehicle.\"",
+                "severity": 3
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example Security"
+                }
+            },
+            "message": "\"Front Door has recorded a vehicle.\"",
+            "observer": {
+                "product": "UniFi Protect",
+                "vendor": "Ubiquiti",
+                "version": "7.4.118"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "unifi": {
+                "category": "detection",
+                "extensions": {
+                    "category": "detection",
+                    "eventId": "01a2820c-779f-75e1-8877-427b3d7b6ab2",
+                    "eventType": "smartDetectZone",
+                    "severity": "3",
+                    "timestamp": "1797478182564"
+                }
+            }
+        }
+    ]
+}

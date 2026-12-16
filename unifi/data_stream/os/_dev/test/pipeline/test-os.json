@@ -1,0 +1,62 @@
+{
+    "events": [
+        {
+            "@timestamp": "2026-12-17T02:22:51.063Z",
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "action": "user-connected-to-vpn",
+                "code": "1203",
+                "kind": "event",
+                "severity": 1
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-Gateway",
+                    "priority": 14
+                }
+            },
+            "message": "Alice Admin connected to UniFi Identity VPN.",
+            "observer": {
+                "name": "Example Gateway",
+                "product": "UniFi OS",
+                "vendor": "Ubiquiti",
+                "version": "6.0.19"
+            },
+            "related": {
+                "hosts": [
+                    "Example Gateway"
+                ]
+            },
+            "unifi": {
+                "extensions": {
+                    "UNIFIdeviceIp": "203.0.113.10",
+                    "UNIFIdeviceMac": "00:00:5E:00:53:20",
+                    "UNIFIdeviceModel": "UDMPRO",
+                    "UNIFIdeviceName": "Example Gateway",
+                    "UNIFIdeviceVersion": "6.0.19"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T02:16:23.272Z",
+            "event": {
+                "action": "synthetic-bad-values",
+                "code": "999",
+                "kind": "event"
+            },
+            "message": "Synthetic event with values that do not convert.",
+            "observer": {
+                "product": "UniFi OS",
+                "vendor": "Ubiquiti"
+            },
+            "unifi": {
+                "extensions": {
+                    "UNIFIdeviceMac": "not-a-mac",
+                    "UNIFIsomeKey": "some value"
+                }
+            }
+        }
+    ]
+}

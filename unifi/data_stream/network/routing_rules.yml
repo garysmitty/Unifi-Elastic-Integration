@@ -1,0 +1,10 @@
+- source_dataset: unifi.network
+  rules:
+    - target_dataset: unifi.os
+      if: ctx.observer?.product == 'UniFi OS'
+      namespace:
+        - "{{data_stream.namespace}}"
+    - target_dataset: unifi.protect
+      if: ctx.observer?.product == 'UniFi Protect'
+      namespace:
+        - "{{data_stream.namespace}}"

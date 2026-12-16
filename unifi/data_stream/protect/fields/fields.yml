@@ -1,0 +1,9 @@
+- name: unifi
+  type: group
+  fields:
+    - name: protect
+      type: group
+      fields:
+        - name: event_type
+          type: keyword
+          description: UniFi Protect event type, such as motion or smartDetectZone.

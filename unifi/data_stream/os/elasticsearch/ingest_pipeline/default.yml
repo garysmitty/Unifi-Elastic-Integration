@@ -1,0 +1,75 @@
+---
+description: >-
+  Maps UniFi OS events. Events arrive already parsed by the unifi.network pipeline, which
+  reroutes them here, with UniFi OS extension keys in unifi.extensions.
+processors:
+  - rename:
+      tag: rename_unifi_device_name
+      field: unifi.extensions.UNIFIdeviceName
+      target_field: unifi.device.name
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_device_model
+      field: unifi.extensions.UNIFIdeviceModel
+      target_field: unifi.device.model
+      ignore_missing: true
+  - rename:
+      tag: rename_unifi_device_version
+      field: unifi.extensions.UNIFIdeviceVersion
+      target_field: unifi.device.version
+      ignore_missing: true
+  - convert:
+      tag: convert_unifi_device_ip
+      field: unifi.extensions.UNIFIdeviceIp
+      target_field: observer.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_unifi_device_ip
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_unifi_device_ip
+      field: unifi.extensions.UNIFIdeviceIp
+      ignore_missing: true
+      if: ctx.observer?.ip != null
+  - script:
+      tag: script_observer_ip_array
+      lang: painless
+      description: observer.ip is an array in ECS.
+      if: ctx.observer?.ip instanceof String
+      source: ctx.observer.ip = [ctx.observer.ip];
+  - script:
+      tag: script_unifi_device_mac
+      lang: painless
+      description: Move UNIFIdeviceMac to observer.mac in ECS format, e.g. 00-00-5E-00-53-01.
+      if: ctx.unifi?.extensions?.UNIFIdeviceMac instanceof String && ctx.unifi.extensions.UNIFIdeviceMac ==~ /[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}/
+      source: |
+        ctx.observer.mac = [ctx.unifi.extensions.remove('UNIFIdeviceMac').toUpperCase().replace(':', '-')];
+  - append:
+      tag: append_related_ip_observer
+      field: related.ip
+      value: '{{{observer.ip.0}}}'
+      allow_duplicates: false
+      if: ctx.observer?.ip != null
+
+  # Cleanup.
+  - remove:
+      tag: remove_empty_extensions
+      field: unifi.extensions
+      if: ctx.unifi?.extensions instanceof Map && ctx.unifi.extensions.isEmpty()
+  - set:
+      tag: set_pipeline_error_kind
+      field: event.kind
+      value: pipeline_error
+      if: ctx.error?.message != null
+on_failure:
+  - append:
+      tag: append_error_message
+      field: error.message
+      value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - set:
+      tag: set_event_kind_pipeline_error
+      field: event.kind
+      value: pipeline_error

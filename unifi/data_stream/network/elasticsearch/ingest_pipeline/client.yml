@@ -1,0 +1,208 @@
+---
+description: >-
+  Maps UniFi Network Client Devices events (WiFi and wired client connects, disconnects and roams).
+  Called by the default pipeline after it has parsed the event, with client-specific
+  extension keys in unifi.extensions.
+processors:
+  - script:
+      tag: script_map_client_extensions
+      lang: painless
+      description: >-
+        Move known extension keys to their target fields, converting longs and MAC addresses
+        (to the ECS format, e.g. 00-00-5E-00-53-01). A value that fails to convert is left in unifi.extensions.
+      if: ctx.unifi?.extensions instanceof Map
+      params:
+        fields:
+          UNIFIclientAlias: [host.name, keyword]
+          UNIFIclientHostname: [host.hostname, keyword]
+          UNIFIclientMac: [host.mac, mac]
+          UNIFIconnectedToDeviceName: [unifi.device.name, keyword]
+          UNIFIconnectedToDeviceMac: [unifi.device.mac, mac]
+          UNIFIconnectedToDeviceModel: [unifi.device.model, keyword]
+          UNIFIconnectedToDeviceVersion: [unifi.device.version, keyword]
+          UNIFIconnectedToDevicePort: [unifi.device.port, long]
+          UNIFIlastConnectedToDeviceName: [unifi.last_device.name, keyword]
+          UNIFIlastConnectedToDeviceMac: [unifi.last_device.mac, mac]
+          UNIFIlastConnectedToDeviceModel: [unifi.last_device.model, keyword]
+          UNIFIlastConnectedToDeviceVersion: [unifi.last_device.version, keyword]
+          UNIFIlastConnectedToDevicePort: [unifi.last_device.port, long]
+          UNIFIwifiName: [unifi.wifi.ssid, keyword]
+          UNIFIwifiBand: [unifi.wifi.band, keyword]
+          UNIFIwifiChannel: [unifi.wifi.channel, long]
+          UNIFIwifiChannelWidth: [unifi.wifi.channel_width, long]
+          UNIFIWiFiRssi: [unifi.wifi.rssi, long]
+          UNIFIauthMethod: [unifi.wifi.auth_method, keyword]
+          UNIFIwifiAirtimeUtilization: [unifi.wifi.airtime_utilization, long]
+          UNIFIwifiInterference: [unifi.wifi.interference, long]
+          UNIFIlastConnectedToWiFiBand: [unifi.wifi.last.band, keyword]
+          UNIFIlastConnectedToWiFiChannel: [unifi.wifi.last.channel, long]
+          UNIFIlastConnectedToWiFiChannelWidth: [unifi.wifi.last.channel_width, long]
+          UNIFIlastConnectedToWiFiRssi: [unifi.wifi.last.rssi, long]
+          UNIFIlinkSpeed: [unifi.link_speed, keyword]
+          UNIFInetworkName: [network.name, keyword]
+          UNIFInetworkVlan: [network.vlan.id, keyword]
+          UNIFInetworkSubnet: [unifi.network.subnet, keyword]
+      source: |
+        void setPath(Map doc, String path, def value) {
+          String[] parts = path.splitOnToken('.');
+          Map cur = doc;
+          for (int i = 0; i < parts.length - 1; i++) {
+            if (!(cur.get(parts[i]) instanceof Map)) { cur.put(parts[i], new HashMap()); }
+            cur = (Map) cur.get(parts[i]);
+          }
+          cur.put(parts[parts.length - 1], value);
+        }
+        Map ext = ctx.unifi.extensions;
+        for (def f : params.fields.entrySet()) {
+          def raw = ext.get(f.getKey());
+          if (raw == null) { continue; }
+          String v = raw.toString().trim();
+          String type = f.getValue()[1];
+          def out = v;
+          if (type == 'long') {
+            if (!(v ==~ /-?\d+/)) { continue; }
+            out = Long.parseLong(v);
+          } else if (type == 'mac') {
+            if (!(v ==~ /[0-9A-Fa-f]{2}([:-][0-9A-Fa-f]{2}){5}/)) { continue; }
+            out = v.toUpperCase().replace(':', '-');
+          }
+          setPath(ctx, f.getValue()[0], out);
+          ext.remove(f.getKey());
+        }
+
+  # IP addresses are converted with the convert processor so invalid values are reported rather than indexed.
+  - convert:
+      tag: convert_client_ip
+      field: unifi.extensions.UNIFIclientIp
+      target_field: host.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_client_ip
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_client_ip
+      field: unifi.extensions.UNIFIclientIp
+      ignore_missing: true
+      if: ctx.host?.ip != null
+  - convert:
+      tag: convert_device_ip
+      field: unifi.extensions.UNIFIconnectedToDeviceIp
+      target_field: unifi.device.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_device_ip
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_device_ip
+      field: unifi.extensions.UNIFIconnectedToDeviceIp
+      ignore_missing: true
+      if: ctx.unifi?.device?.ip != null
+  - convert:
+      tag: convert_last_device_ip
+      field: unifi.extensions.UNIFIlastConnectedToDeviceIp
+      target_field: unifi.last_device.ip
+      type: ip
+      ignore_missing: true
+      on_failure:
+        - append:
+            tag: append_error_message_convert_last_device_ip
+            field: error.message
+            value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - remove:
+      tag: remove_last_device_ip
+      field: unifi.extensions.UNIFIlastConnectedToDeviceIp
+      ignore_missing: true
+      if: ctx.unifi?.last_device?.ip != null
+
+  - script:
+      tag: script_host_arrays
+      lang: painless
+      description: host.ip and host.mac are arrays in ECS.
+      if: ctx.host instanceof Map
+      source: |
+        for (String k : ['ip', 'mac']) {
+          def v = ctx.host.get(k);
+          if (v != null && !(v instanceof List)) { ctx.host.put(k, [v]); }
+        }
+
+  # The client is also the source of the event: source.bytes and destination.bytes (set by the
+  # default pipeline) are from its point of view.
+  - script:
+      tag: script_source_ip_mac
+      lang: painless
+      description: Copy the client's IP and MAC to source.ip and source.mac.
+      if: ctx.host instanceof Map
+      source: |
+        if (ctx.source == null) { ctx.source = [:]; }
+        if (ctx.host.ip instanceof List && !ctx.host.ip.isEmpty()) { ctx.source.ip = ctx.host.ip[0]; }
+        if (ctx.host.mac instanceof List && !ctx.host.mac.isEmpty()) { ctx.source.mac = ctx.host.mac[0]; }
+
+  # Categorization.
+  - append:
+      tag: append_event_category
+      field: event.category
+      value: [network, session]
+      allow_duplicates: false
+  - script:
+      tag: script_event_type
+      lang: painless
+      description: Set event.type from the UniFi event code.
+      params:
+        types:
+          '400': [connection, start]
+          '401': [connection, end]
+          '402': [connection, info]
+          '403': [connection, start]
+          '404': [connection, end]
+          '412': [connection, start]
+      source: |
+        def t = params.types.get(ctx.event?.code);
+        ctx.event.type = t != null ? new ArrayList(t) : ['info'];
+
+  - script:
+      tag: script_related
+      lang: painless
+      description: Add client and device addresses and names to related.ip and related.hosts.
+      source: |
+        void add(List l, def v) {
+          if (v instanceof List) { for (def x : v) { add(l, x); } }
+          else if (v != null && !l.contains(v)) { l.add(v); }
+        }
+        List ips = ctx.related?.ip instanceof List ? ctx.related.ip : new ArrayList();
+        List hosts = ctx.related?.hosts instanceof List ? ctx.related.hosts : new ArrayList();
+        add(ips, ctx.host?.ip);
+        add(ips, ctx.unifi?.device?.ip);
+        add(ips, ctx.unifi?.last_device?.ip);
+        add(hosts, ctx.host?.name);
+        add(hosts, ctx.host?.hostname);
+        add(hosts, ctx.unifi?.device?.name);
+        add(hosts, ctx.unifi?.last_device?.name);
+        if (ctx.related == null) { ctx.related = [:]; }
+        if (!ips.isEmpty()) { ctx.related.ip = ips; }
+        if (!hosts.isEmpty()) { ctx.related.hosts = hosts; }
+
+  # Cleanup.
+  - remove:
+      tag: remove_empty_extensions
+      field: unifi.extensions
+      if: ctx.unifi?.extensions instanceof Map && ctx.unifi.extensions.isEmpty()
+  - set:
+      tag: set_pipeline_error_kind
+      field: event.kind
+      value: pipeline_error
+      if: ctx.error?.message != null
+on_failure:
+  - append:
+      tag: append_error_message
+      field: error.message
+      value: 'Processor {{{_ingest.on_failure_processor_type}}} with tag {{{_ingest.on_failure_processor_tag}}} in pipeline {{{_ingest.pipeline}}} failed with message: {{{_ingest.on_failure_message}}}'
+  - set:
+      tag: set_event_kind_pipeline_error
+      field: event.kind
+      value: pipeline_error

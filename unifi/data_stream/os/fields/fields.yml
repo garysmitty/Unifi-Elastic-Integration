@@ -1,0 +1,16 @@
+- name: unifi
+  type: group
+  fields:
+    - name: device
+      type: group
+      description: The UniFi console that sent the event.
+      fields:
+        - name: name
+          type: keyword
+          description: Name of the UniFi console.
+        - name: model
+          type: keyword
+          description: Model of the UniFi console, such as UDMPRO.
+        - name: version
+          type: keyword
+          description: UniFi OS version of the console.

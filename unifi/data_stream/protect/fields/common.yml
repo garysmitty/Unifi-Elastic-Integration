@@ -1,0 +1,9 @@
+- name: unifi.category
+  type: keyword
+  description: UniFi event category, such as VPN, Client Devices or Audit.
+- name: unifi.wan_id
+  type: keyword
+  description: Identifier of the gateway WAN interface the event relates to, such as WAN1.
+- name: unifi.extensions
+  type: flattened
+  description: CEF extension fields that are not mapped by this integration.

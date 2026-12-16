@@ -1,0 +1,375 @@
+{
+    "expected": [
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<14>Dec 16 18:18:34 Example-Gateway Example-Gateway ubios-udapi-server[1338]: config-migrate-helper: Migrated config is valid"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-Gateway",
+                    "priority": 14
+                }
+            },
+            "message": "config-migrate-helper: Migrated config is valid",
+            "observer": {
+                "hostname": "Example-Gateway"
+            },
+            "process": {
+                "name": "ubios-udapi-server",
+                "pid": 1338
+            },
+            "related": {
+                "hosts": [
+                    "Example-Gateway"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<30>Dec 16 18:18:52 Example-Gateway Example-Gateway earlyoom[923]: mem avail:  1734 of  3946 MiB (43.96%), swap free: 1812 of 1973 MiB (91.84%)"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-Gateway",
+                    "priority": 30
+                }
+            },
+            "message": "mem avail:  1734 of  3946 MiB (43.96%), swap free: 1812 of 1973 MiB (91.84%)",
+            "observer": {
+                "hostname": "Example-Gateway"
+            },
+            "process": {
+                "name": "earlyoom",
+                "pid": 923
+            },
+            "related": {
+                "hosts": [
+                    "Example-Gateway"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<30>Dec 16 18:18:53 Example-Gateway Example-Gateway dnsmasq-dhcp[2326757]: DHCPREQUEST(br0) 192.168.1.137 00:00:5e:00:53:31"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-Gateway",
+                    "priority": 30
+                }
+            },
+            "message": "DHCPREQUEST(br0) 192.168.1.137 00:00:5e:00:53:31",
+            "observer": {
+                "hostname": "Example-Gateway"
+            },
+            "process": {
+                "name": "dnsmasq-dhcp",
+                "pid": 2326757
+            },
+            "related": {
+                "hosts": [
+                    "Example-Gateway"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<4>Dec 16 18:18:44 U6-Lite 00005e005301,U6-Lite-6.7.63+15909: kernel: [58511.340465] StaTXRetryBurstPeriodicExec: rai3 [00:00:5e:00:53:32] tx_attempts=1455378/1455381, tx_retries=399597/399599, rssi=-65/-63, last_tx_rate=34649, burst_ratio=50/66, burst_count=3"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "U6-Lite",
+                    "priority": 4
+                }
+            },
+            "message": "[58511.340465] StaTXRetryBurstPeriodicExec: rai3 [00:00:5e:00:53:32] tx_attempts=1455378/1455381, tx_retries=399597/399599, rssi=-65/-63, last_tx_rate=34649, burst_ratio=50/66, burst_count=3",
+            "observer": {
+                "hostname": "U6-Lite",
+                "mac": [
+                    "00-00-5E-00-53-01"
+                ],
+                "product": "U6-Lite",
+                "vendor": "Ubiquiti",
+                "version": "6.7.63+15909"
+            },
+            "process": {
+                "name": "kernel"
+            },
+            "related": {
+                "hosts": [
+                    "U6-Lite"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<30>Dec 16 18:18:36 PrimarySwitch 00005e005303,USW-48-PoE-7.6.11+17272: mcad: mcad[487]: ace_reporter.notify_bg_done_async_cb(): [notify-bg-provision-done] pending_cfgtimeout=0"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "PrimarySwitch",
+                    "priority": 30
+                }
+            },
+            "message": "ace_reporter.notify_bg_done_async_cb(): [notify-bg-provision-done] pending_cfgtimeout=0",
+            "observer": {
+                "hostname": "PrimarySwitch",
+                "mac": [
+                    "00-00-5E-00-53-03"
+                ],
+                "product": "USW-48-PoE",
+                "vendor": "Ubiquiti",
+                "version": "7.6.11+17272"
+            },
+            "process": {
+                "name": "mcad",
+                "pid": 487
+            },
+            "related": {
+                "hosts": [
+                    "PrimarySwitch"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<14>Dec 16 18:23:32 U6-Lite 00005e005301,U6-Lite-6.7.63+15909: : wevent[3578]: wevent.ubnt_custom_event(): EVENT_STA_JOIN rai3: 00:00:5e:00:53:33 / 12"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "U6-Lite",
+                    "priority": 14
+                }
+            },
+            "message": "wevent.ubnt_custom_event(): EVENT_STA_JOIN rai3: 00:00:5e:00:53:33 / 12",
+            "observer": {
+                "hostname": "U6-Lite",
+                "mac": [
+                    "00-00-5E-00-53-01"
+                ],
+                "product": "U6-Lite",
+                "vendor": "Ubiquiti",
+                "version": "6.7.63+15909"
+            },
+            "process": {
+                "name": "wevent",
+                "pid": 3578
+            },
+            "related": {
+                "hosts": [
+                    "U6-Lite"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<13>Dec 16 18:19:04 2ndFloorAP 00005e005302,U6-Pro-8.8.16+20189: syswrapper[9272][5313]: [state_reload][eth -> eth] down up up"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "2ndFloorAP",
+                    "priority": 13
+                }
+            },
+            "message": "[state_reload][eth -> eth] down up up",
+            "observer": {
+                "hostname": "2ndFloorAP",
+                "mac": [
+                    "00-00-5E-00-53-02"
+                ],
+                "product": "U6-Pro",
+                "vendor": "Ubiquiti",
+                "version": "8.8.16+20189"
+            },
+            "process": {
+                "name": "syswrapper",
+                "pid": 9272
+            },
+            "related": {
+                "hosts": [
+                    "2ndFloorAP"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<29>Dec 16 18:18:38 DeviceBridge 00005e005304,UDB-6.5.87+14874: /sbin/sysmon[2268]: Found Backup1 on[1] ..."
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "DeviceBridge",
+                    "priority": 29
+                }
+            },
+            "message": "Found Backup1 on[1] ...",
+            "observer": {
+                "hostname": "DeviceBridge",
+                "mac": [
+                    "00-00-5E-00-53-04"
+                ],
+                "product": "UDB",
+                "vendor": "Ubiquiti",
+                "version": "6.5.87+14874"
+            },
+            "process": {
+                "name": "/sbin/sysmon",
+                "pid": 2268
+            },
+            "related": {
+                "hosts": [
+                    "DeviceBridge"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<14>Dec 16 18:18:47 2ndFloorAP 00005e005302,U6-Pro-8.8.16+20189: stahtd[4563]: [STA-TRACKER].stahtd_dump_event(): {\"op\":\"event\",\"message_type\":\"STA_ASSOC_TRACKER\",\"event_type\":\"dns timeout\",\"mac\":\"00:00:5e:00:53:34\",\"vap\":\"wifi1ap2\",\"assoc_status\":\"0\",\"dns_timeouts\": \"2\"}"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "2ndFloorAP",
+                    "priority": 14
+                }
+            },
+            "message": "[STA-TRACKER].stahtd_dump_event(): {\"op\":\"event\",\"message_type\":\"STA_ASSOC_TRACKER\",\"event_type\":\"dns timeout\",\"mac\":\"00:00:5e:00:53:34\",\"vap\":\"wifi1ap2\",\"assoc_status\":\"0\",\"dns_timeouts\": \"2\"}",
+            "observer": {
+                "hostname": "2ndFloorAP",
+                "mac": [
+                    "00-00-5E-00-53-02"
+                ],
+                "product": "U6-Pro",
+                "vendor": "Ubiquiti",
+                "version": "8.8.16+20189"
+            },
+            "process": {
+                "name": "stahtd",
+                "pid": 4563
+            },
+            "related": {
+                "hosts": [
+                    "2ndFloorAP"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<14>Dec 17 02:30:00 example-host test: hello from a syslog test"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "example-host",
+                    "priority": 14
+                }
+            },
+            "message": "hello from a syslog test",
+            "observer": {
+                "hostname": "example-host"
+            },
+            "process": {
+                "name": "test"
+            },
+            "related": {
+                "hosts": [
+                    "example-host"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "ecs": {
+                "version": "8.17.0"
+            },
+            "event": {
+                "kind": "event",
+                "original": "<14>Dec 17 02:30:00 example-host a line without a program tag"
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "example-host",
+                    "priority": 14
+                }
+            },
+            "message": "a line without a program tag",
+            "observer": {
+                "hostname": "example-host"
+            },
+            "related": {
+                "hosts": [
+                    "example-host"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}
