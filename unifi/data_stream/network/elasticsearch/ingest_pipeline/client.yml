@@ -133,15 +133,16 @@ processors:
 
   # The client is also the source of the event: source.bytes and destination.bytes (set by the
   # default pipeline) are from its point of view.
-  - script:
-      tag: script_source_ip_mac
-      lang: painless
-      description: Copy the client's IP and MAC to source.ip and source.mac.
-      if: ctx.host instanceof Map
-      source: |
-        if (ctx.source == null) { ctx.source = [:]; }
-        if (ctx.host.ip instanceof List && !ctx.host.ip.isEmpty()) { ctx.source.ip = ctx.host.ip[0]; }
-        if (ctx.host.mac instanceof List && !ctx.host.mac.isEmpty()) { ctx.source.mac = ctx.host.mac[0]; }
+  - set:
+      tag: set_source_ip
+      field: source.ip
+      copy_from: host.ip.0
+      if: ctx.host?.ip instanceof List && !ctx.host.ip.isEmpty()
+  - set:
+      tag: set_source_mac
+      field: source.mac
+      copy_from: host.mac.0
+      if: ctx.host?.mac instanceof List && !ctx.host.mac.isEmpty()
 
   # Categorization.
   - append:
