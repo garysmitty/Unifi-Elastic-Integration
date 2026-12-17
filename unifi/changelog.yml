@@ -1,6 +1,13 @@
 # newer versions go on top
 - version: "0.0.1"
   changes:
-    - description: Initial draft of the package. UniFi Network events and device syslog are received over UDP by the network data stream, which maps VPN, Client Devices and Audit events. UniFi OS events are rerouted to the os data stream, and UniFi Protect events to the protect data stream.
+    - description: >-
+        Initial release. Receives UniFi syslog over UDP into the network data stream, which parses CEF events
+        and plain syslog lines from UniFi gateways, access points and switches into ECS 9.6.0, and maps VPN,
+        Client Devices and Audit events. UniFi OS events are rerouted to the os data stream, which describes
+        the console with observer.* and parses the admin and source IP from the message. UniFi Protect events
+        are rerouted to the protect data stream, which parses the camera and detection from the message.
+        Events are categorized with event.category and event.type, source IPs are enriched with GeoIP and ASN
+        data, and unmapped CEF fields are kept in unifi.extensions.
       type: enhancement
       link: https://github.com/elastic/integrations/pull/1 # FIXME Replace with the real PR link
