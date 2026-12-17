@@ -1,26 +1,16 @@
 - name: data_stream.type
-  type: constant_keyword
-  description: Data stream type.
+  external: ecs
 - name: data_stream.dataset
-  type: constant_keyword
-  description: Data stream dataset.
+  external: ecs
 - name: data_stream.namespace
-  type: constant_keyword
-  description: Data stream namespace.
+  external: ecs
 - name: event.module
+  external: ecs
   type: constant_keyword
-  description: Event module.
   value: unifi
 - name: event.dataset
+  external: ecs
   type: constant_keyword
-  description: Event dataset.
   value: unifi.network
 - name: '@timestamp'
-  type: date
-  description: Event timestamp.
-- name: input.type
-  type: keyword
-  description: Input type.
-- name: log.source.address
-  type: keyword
-  description: Source address from which the log event was read or sent.
+  external: ecs
