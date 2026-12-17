@@ -152,7 +152,7 @@ For all categories, session duration and data usage are mapped to ECS fields:
 * UniFi reports data usage from the client's point of view, so data sent by the client (up) is in `source.bytes`, data it received (down) is in `destination.bytes`, and the total is in `network.bytes`. Values such as `193.10 MB` are converted using 1024-based units.
 * A value that cannot be parsed is kept in `unifi.extensions`.
 
-VPN events: the VPN client is the source and the VPN server is the destination. VPN details are in `unifi.vpn.*`.
+VPN events: the VPN client is the source and the VPN server is the destination. The VPN client's name is in `host.name`; UniFi does not send the user, so `user.name` is not set. VPN details are in `unifi.vpn.*`.
 
 Client Devices events (WiFi and wired client connects, disconnects and roams): the client is described with `host.*` fields. `host.name` is the client alias shown in UniFi, and `host.hostname` is the hostname the client reports. The client's IP and MAC address are also in `source.ip` and `source.mac`. The access point or switch the client connects to is in `unifi.device.*`, and the one it was last connected to (on roams and disconnects) is in `unifi.last_device.*`. MAC addresses use the ECS format, such as `00-00-5E-00-53-01`.
 

@@ -205,6 +205,8 @@ processors:
       field: _tmp.ext.suser
       target_field: user.name
       ignore_missing: true
+      # On VPN events suser names the VPN client device, not a person; the vpn pipeline maps it.
+      if: ctx._tmp?.ext?.UNIFIcategory != 'VPN'
   - rename:
       tag: rename_unifi_admin
       field: _tmp.ext.UNIFIadmin

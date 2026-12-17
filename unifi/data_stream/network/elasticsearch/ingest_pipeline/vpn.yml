@@ -48,6 +48,12 @@ processors:
       tag: remove_unifi_vpn_server_address
       field: unifi.extensions.UNIFIvpnServerAddress
       ignore_missing: true
+  - rename:
+      tag: rename_suser
+      description: suser is the VPN client's name, e.g. "Alice's Phone"; UniFi sends no user for VPN events.
+      field: unifi.extensions.suser
+      target_field: host.name
+      ignore_missing: true
   - set:
       tag: set_destination_ip
       field: destination.ip
@@ -99,6 +105,12 @@ processors:
       value: '{{{unifi.vpn.client_ip}}}'
       allow_duplicates: false
       if: ctx.unifi?.vpn?.client_ip != null
+  - append:
+      tag: append_related_hosts_client
+      field: related.hosts
+      value: '{{{host.name}}}'
+      allow_duplicates: false
+      if: ctx.host?.name != null
 
   # Cleanup.
   - remove:

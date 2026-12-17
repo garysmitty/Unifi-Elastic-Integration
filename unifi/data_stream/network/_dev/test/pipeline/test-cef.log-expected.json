@@ -27,6 +27,9 @@
                     "end"
                 ]
             },
+            "host": {
+                "name": "Alice's Phone"
+            },
             "message": "Alice's Phone has disconnected from Example VPN's VPN. Time Connected: 9h 28m. Data Used: 19.24 MB (up) / 193.10 MB (down).",
             "network": {
                 "bytes": 222654628,
@@ -40,13 +43,11 @@
             },
             "related": {
                 "hosts": [
-                    "Example Gateway"
+                    "Example Gateway",
+                    "Alice's Phone"
                 ],
                 "ip": [
                     "203.0.113.10"
-                ],
-                "user": [
-                    "Alice's Phone"
                 ]
             },
             "source": {
@@ -64,9 +65,6 @@
                     "type": "WIREGUARD_SERVER"
                 },
                 "wan_id": "WAN1"
-            },
-            "user": {
-                "name": "Alice's Phone"
             }
         },
         {
@@ -92,6 +90,9 @@
                     "start"
                 ]
             },
+            "host": {
+                "name": "Alice's Phone"
+            },
             "message": "Alice's Phone has connected to Example VPN's VPN. Source IP: 198.51.100.22",
             "network": {
                 "protocol": "wireguard"
@@ -104,15 +105,13 @@
             },
             "related": {
                 "hosts": [
-                    "Example Gateway"
+                    "Example Gateway",
+                    "Alice's Phone"
                 ],
                 "ip": [
                     "198.51.100.22",
                     "203.0.113.10",
                     "192.168.8.2"
-                ],
-                "user": [
-                    "Alice's Phone"
                 ]
             },
             "source": {
@@ -131,9 +130,6 @@
                     "type": "WIREGUARD_SERVER"
                 },
                 "wan_id": "WAN1"
-            },
-            "user": {
-                "name": "Alice's Phone"
             }
         },
         {
@@ -163,6 +159,9 @@
                     "end"
                 ]
             },
+            "host": {
+                "name": "Alice's Phone"
+            },
             "message": "Alice's Phone has disconnected from Example VPN's VPN. Time Connected: 11m 25s. Data Used: 2.55 MB (up) / 10.74 MB (down).",
             "network": {
                 "bytes": 13935575,
@@ -176,13 +175,11 @@
             },
             "related": {
                 "hosts": [
-                    "Example Gateway"
+                    "Example Gateway",
+                    "Alice's Phone"
                 ],
                 "ip": [
                     "203.0.113.10"
-                ],
-                "user": [
-                    "Alice's Phone"
                 ]
             },
             "source": {
@@ -200,9 +197,6 @@
                     "type": "WIREGUARD_SERVER"
                 },
                 "wan_id": "WAN1"
-            },
-            "user": {
-                "name": "Alice's Phone"
             }
         },
         {
@@ -228,6 +222,9 @@
                     "start"
                 ]
             },
+            "host": {
+                "name": "Alice's Phone"
+            },
             "log": {
                 "syslog": {
                     "hostname": "Example-Gateway",
@@ -246,15 +243,13 @@
             },
             "related": {
                 "hosts": [
-                    "Example Gateway"
+                    "Example Gateway",
+                    "Alice's Phone"
                 ],
                 "ip": [
                     "198.51.100.22",
                     "203.0.113.10",
                     "192.168.8.2"
-                ],
-                "user": [
-                    "Alice's Phone"
                 ]
             },
             "source": {
@@ -273,9 +268,6 @@
                     "type": "WIREGUARD_SERVER"
                 },
                 "wan_id": "WAN1"
-            },
-            "user": {
-                "name": "Alice's Phone"
             }
         },
         {
