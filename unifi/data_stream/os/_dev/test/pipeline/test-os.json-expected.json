@@ -83,7 +83,7 @@
                     "priority": 14
                 }
             },
-            "message": "Alice Admin accessed the UniFi OS using the console's IP. Source IP: 192.0.2.50",
+            "message": "Alice Admin accessed the UniFi OS using the console's IP. Source IP: 89.160.20.156",
             "observer": {
                 "ip": [
                     "192.0.2.30"
@@ -102,14 +102,32 @@
                 ],
                 "ip": [
                     "192.0.2.30",
-                    "192.0.2.50"
+                    "89.160.20.156"
                 ],
                 "user": [
                     "Alice Admin"
                 ]
             },
             "source": {
-                "ip": "192.0.2.50"
+                "as": {
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Lidköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.5019,
+                        "lon": 13.1585
+                    },
+                    "region_iso_code": "SE-O",
+                    "region_name": "Västra Götaland County"
+                },
+                "ip": "89.160.20.156"
             },
             "unifi": {
                 "access_method": "the console's IP",

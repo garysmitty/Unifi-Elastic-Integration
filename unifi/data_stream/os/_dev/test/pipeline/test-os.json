@@ -56,7 +56,7 @@
                     "priority": 14
                 }
             },
-            "message": "Alice Admin accessed the UniFi OS using the console's IP. Source IP: 192.0.2.50",
+            "message": "Alice Admin accessed the UniFi OS using the console's IP. Source IP: 89.160.20.156",
             "observer": {
                 "name": "Example NVR",
                 "product": "UniFi OS",

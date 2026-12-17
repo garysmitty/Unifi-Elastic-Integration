@@ -1,0 +1,12 @@
+# GeoIP results depend on the stack's GeoIP database version.
+dynamic_fields:
+  source.geo.city_name: ".+"
+  source.geo.continent_name: ".+"
+  source.geo.country_iso_code: ".+"
+  source.geo.country_name: ".+"
+  source.geo.location.lat: ".+"
+  source.geo.location.lon: ".+"
+  source.geo.region_iso_code: ".+"
+  source.geo.region_name: ".+"
+  source.as.number: ".+"
+  source.as.organization.name: ".+"
