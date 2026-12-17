@@ -44,6 +44,8 @@
   name: observer.product
 - external: ecs
   name: observer.vendor
+  type: constant_keyword
+  value: Ubiquiti
 - external: ecs
   name: observer.version
 - external: ecs
