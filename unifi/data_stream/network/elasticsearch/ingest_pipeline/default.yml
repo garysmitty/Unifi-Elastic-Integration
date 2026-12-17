@@ -393,15 +393,16 @@ processors:
 
   # Cleanup. UniFi OS and UniFi Protect events are then rerouted by routing_rules.yml, which
   # Fleet appends to this pipeline as reroute processors.
-  - remove:
-      tag: remove_event_original
-      field: event.original
-      ignore_missing: true
-      if: ctx.tags == null || !ctx.tags.contains('preserve_original_event')
   - set:
       tag: set_pipeline_error_kind
       field: event.kind
       value: pipeline_error
+      if: ctx.error?.message != null
+  - append:
+      tag: append_tags_preserve_original_event_on_error
+      field: tags
+      value: preserve_original_event
+      allow_duplicates: false
       if: ctx.error?.message != null
 on_failure:
   - append:
