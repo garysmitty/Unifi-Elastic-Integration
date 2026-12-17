@@ -13,11 +13,11 @@ streams:
       - name: listen_address
         type: text
         title: Listen Address
-        description: The address to bind the UDP listener to. Use 0.0.0.0 to listen on all interfaces.
+        description: The address to bind the UDP listener to. The default 0.0.0.0 listens on all interfaces.
         multi: false
         required: true
         show_user: true
-        default: localhost
+        default: 0.0.0.0
       - name: listen_port
         type: integer
         title: Listen Port

@@ -55,7 +55,7 @@ Elastic Agent is required to receive the syslog messages and ship the data to El
 
 1. In Kibana, go to **Management** → **Integrations** and search for **UniFi**.
 2. Click **Add UniFi Network Integration**.
-3. Enable the UDP input, and set **Listen Address** (use `0.0.0.0` to accept messages from other hosts) and **Listen Port**.
+3. Enable the UDP input, and check **Listen Address** (the default `0.0.0.0` accepts messages from all interfaces) and **Listen Port**.
 4. Save the integration and add it to the agent policy of the Elastic Agent that receives the logs.
 
 ### Validation
@@ -64,7 +64,7 @@ Connect to or disconnect from a UniFi VPN, then open **Discover** and filter on 
 
 ## Troubleshooting
 
-- No data is being collected: Check that the listen address is not `localhost` when UniFi sends from another host, and that firewalls allow the chosen port.
+- No data is being collected: Check that the listen address is reachable from the UniFi console, and that firewalls allow the chosen port.
 - Events have `event.kind: pipeline_error`: Enable **Preserve original event** and check `error.message` and `event.original` for the message that failed to parse.
 
 ## Performance and scaling
