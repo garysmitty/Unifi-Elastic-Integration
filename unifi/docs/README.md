@@ -439,7 +439,7 @@ The `os` data stream provides UniFi OS events. The console that sent the event i
 
 #### protect
 
-The `protect` data stream provides UniFi Protect events, such as motion and smart detections. `@timestamp` is the detection time Protect reports, the Protect console is in `observer.*`, the Protect event ID is in `event.id`, and the event type is in `unifi.protect.event_type`.
+The `protect` data stream provides UniFi Protect events, such as motion and smart detections. `@timestamp` is the detection time Protect reports, the Protect console is in `observer.*`, the Protect event ID is in `event.id`, and the event type is in `unifi.protect.event_type`. The camera and what it detected are parsed from the message into `unifi.protect.camera` and `unifi.protect.detection`.
 
 ##### protect fields
 
@@ -497,6 +497,8 @@ The `protect` data stream provides UniFi Protect events, such as motion and smar
 | tags | List of keywords used to tag each event. | keyword |
 | unifi.category | UniFi event category, such as VPN, Client Devices or Audit. | keyword |
 | unifi.extensions | CEF extension fields that are not mapped by this integration. | flattened |
+| unifi.protect.camera | Name of the camera that made the detection, parsed from the message. | keyword |
+| unifi.protect.detection | What the camera detected, as worded in the message, such as motion, person, vehicle or someone speaking. | keyword |
 | unifi.protect.event_type | UniFi Protect event type, such as motion or smartDetectZone. | keyword |
 | unifi.wan_id | Identifier of the gateway WAN interface the event relates to, such as WAN1. | keyword |
 | user.name | Short name or login of the user. | keyword |

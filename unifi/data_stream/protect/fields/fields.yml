@@ -7,3 +7,9 @@
         - name: event_type
           type: keyword
           description: UniFi Protect event type, such as motion or smartDetectZone.
+        - name: camera
+          type: keyword
+          description: Name of the camera that made the detection, parsed from the message.
+        - name: detection
+          type: keyword
+          description: What the camera detected, as worded in the message, such as motion, person, vehicle or someone speaking.

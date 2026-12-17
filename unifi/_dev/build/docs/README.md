@@ -114,7 +114,7 @@ The `os` data stream provides UniFi OS events. The console that sent the event i
 
 #### protect
 
-The `protect` data stream provides UniFi Protect events, such as motion and smart detections. `@timestamp` is the detection time Protect reports, the Protect console is in `observer.*`, the Protect event ID is in `event.id`, and the event type is in `unifi.protect.event_type`.
+The `protect` data stream provides UniFi Protect events, such as motion and smart detections. `@timestamp` is the detection time Protect reports, the Protect console is in `observer.*`, the Protect event ID is in `event.id`, and the event type is in `unifi.protect.event_type`. The camera and what it detected are parsed from the message into `unifi.protect.camera` and `unifi.protect.detection`.
 
 ##### protect fields
 

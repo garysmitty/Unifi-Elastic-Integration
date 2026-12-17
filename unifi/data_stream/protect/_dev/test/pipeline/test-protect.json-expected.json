@@ -38,7 +38,8 @@
             },
             "related": {
                 "hosts": [
-                    "Example Security"
+                    "Example Security",
+                    "Front Door"
                 ]
             },
             "tags": [
@@ -47,6 +48,8 @@
             "unifi": {
                 "category": "detection",
                 "protect": {
+                    "camera": "Front Door",
+                    "detection": "motion",
                     "event_type": "motion"
                 }
             }
@@ -89,7 +92,8 @@
             },
             "related": {
                 "hosts": [
-                    "Example Security"
+                    "Example Security",
+                    "Front Door"
                 ]
             },
             "tags": [
@@ -98,7 +102,170 @@
             "unifi": {
                 "category": "detection",
                 "protect": {
+                    "camera": "Front Door",
+                    "detection": "vehicle",
                     "event_type": "smartDetectZone"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T04:03:03.857Z",
+            "data_stream": {
+                "dataset": "unifi.protect",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "smart-detect-loiter-zone",
+                "category": [
+                    "intrusion_detection"
+                ],
+                "code": "2161",
+                "id": "01a2822b-0138-721c-b385-97b598c3cc01",
+                "kind": "event",
+                "original": "Dec 16 19:29:50 Example Security CEF:0|Ubiquiti|UniFi Protect|7.4.118|2161|smartDetectLoiterZone|3|UNIFIcategory=detection eventId=01a2822b-0138-721c-b385-97b598c3cc01 eventType=smartDetectLoiterZone category=detection severity=3 timestamp=1797480183857 msg=\"Front Door has recorded a person in the loitering zone.\"",
+                "severity": 3,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example Security"
+                }
+            },
+            "message": "Front Door has recorded a person in the loitering zone.",
+            "observer": {
+                "name": "Example Security",
+                "product": "UniFi Protect",
+                "vendor": "Ubiquiti",
+                "version": "7.4.118"
+            },
+            "related": {
+                "hosts": [
+                    "Example Security",
+                    "Front Door"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "unifi": {
+                "category": "detection",
+                "protect": {
+                    "camera": "Front Door",
+                    "detection": "person",
+                    "event_type": "smartDetectLoiterZone"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T04:03:03.858Z",
+            "data_stream": {
+                "dataset": "unifi.protect",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "smart-detect-loiter-zone",
+                "category": [
+                    "intrusion_detection"
+                ],
+                "code": "2161",
+                "id": "01a2822b-0138-721c-b385-97b598c3cc02",
+                "kind": "event",
+                "original": "Dec 16 19:29:50 Example Security CEF:0|Ubiquiti|UniFi Protect|7.4.118|2161|smartDetectLoiterZone|3|UNIFIcategory=detection eventId=01a2822b-0138-721c-b385-97b598c3cc02 eventType=smartDetectLoiterZone category=detection severity=3 timestamp=1797480183858 msg=\"Front Door has recorded in the loitering zone.\"",
+                "severity": 3,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example Security"
+                }
+            },
+            "message": "Front Door has recorded in the loitering zone.",
+            "observer": {
+                "name": "Example Security",
+                "product": "UniFi Protect",
+                "vendor": "Ubiquiti",
+                "version": "7.4.118"
+            },
+            "related": {
+                "hosts": [
+                    "Example Security",
+                    "Front Door"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "unifi": {
+                "category": "detection",
+                "protect": {
+                    "camera": "Front Door",
+                    "event_type": "smartDetectLoiterZone"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T04:03:03.859Z",
+            "data_stream": {
+                "dataset": "unifi.protect",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "smart-audio-detect",
+                "category": [
+                    "intrusion_detection"
+                ],
+                "code": "2161",
+                "id": "01a2822b-0138-721c-b385-97b598c3cc03",
+                "kind": "event",
+                "original": "Dec 16 19:29:50 Example Security CEF:0|Ubiquiti|UniFi Protect|7.4.118|2161|smartAudioDetect|3|UNIFIcategory=detection eventId=01a2822b-0138-721c-b385-97b598c3cc03 eventType=smartAudioDetect category=detection severity=3 timestamp=1797480183859 msg=\"Front Door detected someone speaking.\"",
+                "severity": 3,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example Security"
+                }
+            },
+            "message": "Front Door detected someone speaking.",
+            "observer": {
+                "name": "Example Security",
+                "product": "UniFi Protect",
+                "vendor": "Ubiquiti",
+                "version": "7.4.118"
+            },
+            "related": {
+                "hosts": [
+                    "Example Security",
+                    "Front Door"
+                ]
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "unifi": {
+                "category": "detection",
+                "protect": {
+                    "camera": "Front Door",
+                    "detection": "someone speaking",
+                    "event_type": "smartAudioDetect"
                 }
             }
         }

@@ -40,6 +40,18 @@ processors:
       description: Protect quotes msg, e.g. "Front Door has recorded motion.".
       if: ctx.message instanceof String && ctx.message.length() > 1 && ctx.message.startsWith('"') && ctx.message.endsWith('"')
       source: ctx.message = ctx.message.substring(1, ctx.message.length() - 1);
+  # Protect sends the camera and what it detected only in msg, e.g. "Driveway has recorded a person.",
+  # "Driveway has recorded a vehicle in the loitering zone." or "Driveway detected someone speaking.".
+  - grok:
+      tag: grok_message_camera_detection
+      field: message
+      patterns:
+        - '^%{DATA:unifi.protect.camera} has recorded in the loitering zone\.$'
+        - '^%{DATA:unifi.protect.camera} has recorded (?:an? )?%{DATA:unifi.protect.detection} in the loitering zone\.$'
+        - '^%{DATA:unifi.protect.camera} has recorded (?:an? )?%{DATA:unifi.protect.detection}\.$'
+        - '^%{DATA:unifi.protect.camera} detected %{DATA:unifi.protect.detection}\.$'
+      if: ctx.message instanceof String
+      ignore_failure: true
   - set:
       tag: set_observer_name
       field: observer.name
@@ -51,6 +63,12 @@ processors:
       value: '{{{observer.name}}}'
       allow_duplicates: false
       if: ctx.observer?.name != null
+  - append:
+      tag: append_related_hosts_camera
+      field: related.hosts
+      value: '{{{unifi.protect.camera}}}'
+      allow_duplicates: false
+      if: ctx.unifi?.protect?.camera != null
 
   # Categorization. ECS has no category for physical sensors; intrusion_detection is the closest.
   - set:
