@@ -15,11 +15,6 @@ conditions:
     version: "^9.5.6"
   elastic:
     subscription: "basic"
-screenshots:
-  - src: /img/sample-screenshot.png
-    title: Sample screenshot
-    size: 600x600
-    type: image/png
 icons:
   - src: /img/logo.svg
     title: Unifi logo
