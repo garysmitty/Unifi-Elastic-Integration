@@ -57,7 +57,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "VPN",
+                "category": "vpn",
                 "vpn": {
                     "name": "Example VPN",
                     "server_address": "203.0.113.10",
@@ -121,7 +121,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "VPN",
+                "category": "vpn",
                 "vpn": {
                     "client_ip": "192.168.8.2",
                     "name": "Example VPN",
@@ -189,7 +189,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "VPN",
+                "category": "vpn",
                 "vpn": {
                     "name": "Example VPN",
                     "server_address": "203.0.113.10",
@@ -259,7 +259,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "VPN",
+                "category": "vpn",
                 "vpn": {
                     "client_ip": "192.168.8.2",
                     "name": "Example VPN",
@@ -298,7 +298,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Synthetic Test",
+                "category": "synthetic test",
                 "extensions": {
                     "UNIFIescaped": "a=b\\c",
                     "UNIFIsomeKey": "some value"
@@ -366,7 +366,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Client Devices",
+                "category": "client devices",
                 "device": {
                     "ip": "192.168.1.234",
                     "mac": "00-00-5E-00-53-01",
@@ -450,7 +450,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Client Devices",
+                "category": "client devices",
                 "device": {
                     "ip": "192.168.4.153",
                     "mac": "00-00-5E-00-53-02",
@@ -542,7 +542,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Client Devices",
+                "category": "client devices",
                 "last_device": {
                     "ip": "192.168.4.153",
                     "mac": "00-00-5E-00-53-02",
@@ -625,7 +625,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Client Devices",
+                "category": "client devices",
                 "device": {
                     "ip": "192.168.1.234",
                     "mac": "00-00-5E-00-53-01",
@@ -718,7 +718,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Client Devices",
+                "category": "client devices",
                 "device": {
                     "ip": "192.168.4.121",
                     "mac": "00-00-5E-00-53-03",
@@ -801,7 +801,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Client Devices",
+                "category": "client devices",
                 "last_device": {
                     "ip": "192.168.4.121",
                     "mac": "00-00-5E-00-53-03",
@@ -865,7 +865,7 @@
             ],
             "unifi": {
                 "access_method": "web",
-                "category": "Audit"
+                "category": "audit"
             },
             "user": {
                 "name": "Alice Admin"
@@ -1007,7 +1007,7 @@
                 "preserve_original_event"
             ],
             "unifi": {
-                "category": "Internet",
+                "category": "internet",
                 "extensions": {
                     "UNIFIclientIp": "192.168.1.50"
                 }

@@ -228,7 +228,7 @@ Device syslog lines: the sending device's hostname is in `observer.hostname`, an
 | source.mac | MAC address of the source. The notation format from RFC 7042 is suggested: Each octet (that is, 8-bit byte) is represented by two [uppercase] hexadecimal digits giving the value of the octet as an unsigned integer. Successive octets are separated by a hyphen. | keyword |
 | tags | List of keywords used to tag each event. | keyword |
 | unifi.access_method | How an admin accessed UniFi Network on Audit events, such as web. | keyword |
-| unifi.category | UniFi event category, such as VPN, Client Devices or Audit. | keyword |
+| unifi.category | UniFi event category in lowercase, such as vpn, client devices, audit or detection. | keyword |
 | unifi.device.ip | IP address of the UniFi device. | ip |
 | unifi.device.mac | MAC address of the UniFi device. | keyword |
 | unifi.device.model | Model of the UniFi device, such as U6-Pro. | keyword |
@@ -427,7 +427,7 @@ The `os` data stream provides UniFi OS events. The console that sent the event i
 | source.ip | IP address of the source (IPv4 or IPv6). | ip |
 | tags | List of keywords used to tag each event. | keyword |
 | unifi.access_method | How an admin accessed UniFi OS, such as the console's IP. | keyword |
-| unifi.category | UniFi event category, such as VPN, Client Devices or Audit. | keyword |
+| unifi.category | UniFi event category in lowercase, such as vpn, client devices, audit or detection. | keyword |
 | unifi.console.model | Model of the UniFi console, such as UDMPRO. | keyword |
 | unifi.extensions | CEF extension fields that are not mapped by this integration. | flattened |
 | unifi.wan_id | Identifier of the gateway WAN interface the event relates to, such as WAN1. | keyword |
@@ -493,7 +493,7 @@ The `protect` data stream provides UniFi Protect events, such as motion and smar
 | source.geo.region_name | Region name. | keyword |
 | source.ip | IP address of the source (IPv4 or IPv6). | ip |
 | tags | List of keywords used to tag each event. | keyword |
-| unifi.category | UniFi event category, such as VPN, Client Devices or Audit. | keyword |
+| unifi.category | UniFi event category in lowercase, such as vpn, client devices, audit or detection. | keyword |
 | unifi.extensions | CEF extension fields that are not mapped by this integration. | flattened |
 | unifi.protect.camera | Name of the camera that made the detection, parsed from the message. | keyword |
 | unifi.protect.detection | What the camera detected, as worded in the message, such as motion, person, vehicle or someone speaking. | keyword |

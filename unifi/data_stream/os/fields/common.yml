@@ -1,6 +1,6 @@
 - name: unifi.category
   type: keyword
-  description: UniFi event category, such as VPN, Client Devices or Audit.
+  description: UniFi event category in lowercase, such as vpn, client devices, audit or detection.
 - name: unifi.wan_id
   type: keyword
   description: Identifier of the gateway WAN interface the event relates to, such as WAN1.

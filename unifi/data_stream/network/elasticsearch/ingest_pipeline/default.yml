@@ -223,6 +223,11 @@ processors:
       field: _tmp.ext.UNIFIcategory
       target_field: unifi.category
       ignore_missing: true
+  - lowercase:
+      tag: lowercase_unifi_category
+      description: UniFi Network sends title case, e.g. "Client Devices", and Protect lowercase.
+      field: unifi.category
+      ignore_missing: true
   - rename:
       tag: rename_unifi_host
       field: _tmp.ext.UNIFIhost
@@ -367,16 +372,16 @@ processors:
   - pipeline:
       tag: pipeline_vpn
       name: '{{ IngestPipeline "vpn" }}'
-      if: ctx.unifi?.category == 'VPN'
+      if: ctx.unifi?.category == 'vpn'
   - pipeline:
       tag: pipeline_client
       name: '{{ IngestPipeline "client" }}'
-      if: ctx.unifi?.category == 'Client Devices'
+      if: ctx.unifi?.category == 'client devices'
   - script:
       tag: script_audit_categorization
       lang: painless
       description: Set event.category and event.type for Audit events from the UniFi event code.
-      if: ctx.unifi?.category == 'Audit'
+      if: ctx.unifi?.category == 'audit'
       params:
         codes:
           '544': [[authentication], [info]]
