@@ -7,7 +7,7 @@ elasticsearch:
 streams:
   - input: udp
     title: UniFi logs (UDP)
-    description: Receive UniFi Network, UniFi OS and UniFi Protect syslog messages over UDP.
+    description: Receive UniFi Network, UniFi OS and UniFi Protect events and UniFi device logs over UDP syslog.
     template_path: udp.yml.hbs
     vars:
       - name: listen_address

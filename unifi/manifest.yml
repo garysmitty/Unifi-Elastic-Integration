@@ -1,10 +1,10 @@
 format_version: 3.7.1
 name: unifi
-title: "Unifi"
+title: "UniFi"
 version: 0.0.1
 source:
   license: "Elastic-2.0"
-description: "Collect syslogs from Unifi devices"
+description: "Collect UniFi Network, UniFi OS and UniFi Protect events and UniFi device logs sent over syslog."
 type: integration
 categories:
   - custom
@@ -17,17 +17,17 @@ conditions:
     subscription: "basic"
 icons:
   - src: /img/logo.svg
-    title: Unifi logo
+    title: UniFi logo
     size: 32x32
     type: image/svg+xml
 policy_templates:
   - name: Unifi
     title: UniFi
-    description: Collect UniFi Network, UniFi OS and UniFi Protect events sent over syslog.
+    description: Collect UniFi Network, UniFi OS and UniFi Protect events and UniFi device logs sent over syslog.
     inputs:
       - type: udp
-        title: Collect UniFi syslogs logs via UDP
-        description: Receive UniFi Network, UniFi OS and UniFi Protect syslog messages over UDP.
+        title: Collect UniFi logs via UDP
+        description: Receive UniFi Network, UniFi OS and UniFi Protect events and UniFi device logs over UDP syslog.
 owner:
   github: garysmitty
   type: community

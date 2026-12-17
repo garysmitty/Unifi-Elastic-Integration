@@ -1,5 +1,5 @@
 {{- generatedHeader }}
-# UniFi Network Integration for Elastic
+# UniFi
 
 ## Overview
 
@@ -24,7 +24,7 @@ The integration collects the following types of events:
 ## What do I need to use this integration?
 
 * An Elastic deployment and an Elastic Agent that the UniFi console can reach over the network.
-* A UniFi console running UniFi Network with SIEM/syslog forwarding available.
+* A UniFi console with SIEM server (syslog) forwarding available.
 
 ## How do I deploy this integration?
 
@@ -53,7 +53,7 @@ Elastic Agent is required to receive the syslog messages and ship the data to El
 ### Set up steps in Kibana
 
 1. In Kibana, go to **Management** → **Integrations** and search for **UniFi**.
-2. Click **Add UniFi Network Integration**.
+2. Click **Add UniFi**.
 3. Enable the UDP input, and check **Listen Address** (the default `0.0.0.0` accepts messages from all interfaces) and **Listen Port**.
 4. Save the integration and add it to the agent policy of the Elastic Agent that receives the logs.
 
