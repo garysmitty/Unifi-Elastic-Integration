@@ -33,9 +33,6 @@ policy_templates:
       - type: udp
         title: Collect UniFi syslogs logs via UDP
         description: Receive UniFi Network, UniFi OS and UniFi Protect syslog messages over UDP.
-      - type: tcp
-        title: Collect UniFi syslogs logs via TCP
-        description: Receive UniFi Network, UniFi OS and UniFi Protect syslog messages over TCP.
 owner:
   github: garysmitty
   type: community

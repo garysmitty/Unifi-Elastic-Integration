@@ -12,7 +12,7 @@ This integration has been tested with UniFi Network 11.1, UniFi OS 6.0 and UniFi
 
 ### How it works
 
-UniFi Network, UniFi OS and UniFi Protect forward events to a syslog server. Elastic Agent listens for these messages on a UDP or TCP port and sends them to the `unifi.network` data stream. Its ingest pipeline parses CEF events and plain syslog lines, maps the fields of supported UniFi Network categories (VPN, Client Devices and Audit), and reroutes UniFi OS and UniFi Protect events to the `unifi.os` and `unifi.protect` data streams, where their fields are mapped. Unmapped CEF fields are kept in `unifi.extensions`.
+UniFi Network, UniFi OS and UniFi Protect forward events to a syslog server. Elastic Agent listens for these messages on a UDP port and sends them to the `unifi.network` data stream. Its ingest pipeline parses CEF events and plain syslog lines, maps the fields of supported UniFi Network categories (VPN, Client Devices and Audit), and reroutes UniFi OS and UniFi Protect events to the `unifi.os` and `unifi.protect` data streams, where their fields are mapped. Unmapped CEF fields are kept in `unifi.extensions`.
 
 ## What data does this integration collect?
 
@@ -55,7 +55,7 @@ Elastic Agent is required to receive the syslog messages and ship the data to El
 
 1. In Kibana, go to **Management** → **Integrations** and search for **UniFi**.
 2. Click **Add UniFi Network Integration**.
-3. Enable the UDP or TCP input, and set **Listen Address** (use `0.0.0.0` to accept messages from other hosts) and **Listen Port**.
+3. Enable the UDP input, and set **Listen Address** (use `0.0.0.0` to accept messages from other hosts) and **Listen Port**.
 4. Save the integration and add it to the agent policy of the Elastic Agent that receives the logs.
 
 ### Validation
@@ -76,48 +76,6 @@ For more information on architectures that can be used for scaling this integrat
 ### Inputs used
 
 These inputs can be used with this integration:
-<details>
-<summary>tcp</summary>
-
-## Setup
-
-For more details about the TCP input settings, check the [Filebeat documentation](https://www.elastic.co/docs/reference/beats/filebeat/filebeat-input-tcp).
-
-### Collecting logs from TCP
-
-To collect logs via TCP, select **Collect logs via TCP** and configure the following parameters:
-
-**Required Settings:**
-- Host
-- Port
-
-**Common Optional Settings:**
-- Max Message Size - Maximum size of incoming messages
-- Max Connections - Maximum number of concurrent connections
-- Timeout - How long to wait for data before closing idle connections
-- Line Delimiter - Character(s) that separate log messages
-
-## SSL/TLS Configuration
-
-To enable encrypted connections, configure the following SSL settings:
-
-**SSL Settings:**
-- Enable SSL - Toggle to enable SSL/TLS encryption
-- Certificate - Path to the SSL certificate file (`.crt` or `.pem`)
-- Certificate Key - Path to the private key file (`.key`)
-- Certificate Authorities - Path to CA certificate file for client certificate validation (optional)
-- Client Authentication - Require client certificates (`none`, `optional`, or `required`)
-- Supported Protocols - TLS versions to support (e.g., `TLSv1.2`, `TLSv1.3`)
-
-**Example SSL Configuration:**
-```yaml
-ssl.enabled: true
-ssl.certificate: "/path/to/server.crt"
-ssl.key: "/path/to/server.key"
-ssl.certificate_authorities: ["/path/to/ca.crt"]
-ssl.client_authentication: "optional"
-```
-</details>
 <details>
 <summary>udp</summary>
 
