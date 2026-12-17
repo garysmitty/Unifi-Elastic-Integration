@@ -424,6 +424,7 @@ The `os` data stream provides UniFi OS events. The console that sent the event i
 | source.geo.region_name | Region name. | keyword |
 | source.ip | IP address of the source (IPv4 or IPv6). | ip |
 | tags | List of keywords used to tag each event. | keyword |
+| unifi.access_method | How an admin accessed UniFi OS, such as the console's IP. | keyword |
 | unifi.category | UniFi event category, such as VPN, Client Devices or Audit. | keyword |
 | unifi.device.model | Model of the UniFi console, such as UDMPRO. | keyword |
 | unifi.device.name | Name of the UniFi console. | keyword |

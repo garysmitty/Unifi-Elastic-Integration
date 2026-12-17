@@ -14,3 +14,6 @@
         - name: version
           type: keyword
           description: UniFi OS version of the console.
+    - name: access_method
+      type: keyword
+      description: How an admin accessed UniFi OS, such as the console's IP.
