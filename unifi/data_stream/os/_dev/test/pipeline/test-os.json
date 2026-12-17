@@ -3,7 +3,7 @@
         {
             "@timestamp": "2026-12-17T02:22:51.063Z",
             "ecs": {
-                "version": "8.17.0"
+                "version": "9.6.0"
             },
             "event": {
                 "action": "user-connected-to-vpn",

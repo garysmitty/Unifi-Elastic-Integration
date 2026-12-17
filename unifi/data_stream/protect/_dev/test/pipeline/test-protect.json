@@ -7,7 +7,7 @@
                 "type": "logs"
             },
             "ecs": {
-                "version": "8.17.0"
+                "version": "9.6.0"
             },
             "event": {
                 "action": "motion",
@@ -48,7 +48,7 @@
                 "type": "logs"
             },
             "ecs": {
-                "version": "8.17.0"
+                "version": "9.6.0"
             },
             "event": {
                 "action": "smartdetectzone",
