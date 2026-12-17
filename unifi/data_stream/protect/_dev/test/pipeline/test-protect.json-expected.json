@@ -62,7 +62,7 @@
                 "version": "9.6.0"
             },
             "event": {
-                "action": "smartdetectzone",
+                "action": "smart-detect-zone",
                 "category": [
                     "intrusion_detection"
                 ],

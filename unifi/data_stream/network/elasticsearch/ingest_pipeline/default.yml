@@ -99,10 +99,15 @@ processors:
   - script:
       tag: script_event_action
       lang: painless
-      description: Derive event.action from the CEF event name, e.g. "VPN Client Connected" -> "vpn-client-connected".
+      description: >-
+        Derive event.action from the CEF event name, e.g. "VPN Client Connected" -> "vpn-client-connected".
+        Protect names are camelCase, e.g. "smartDetectZone" -> "smart-detect-zone"; names with spaces are
+        not split on case, so "WiFi Client Connected" stays "wifi-client-connected".
       if: ctx._tmp?.cef_name != null
       source: |
-        ctx.event.action = ctx._tmp.cef_name.trim().toLowerCase().replaceAll(/\s+/, m -> '-');
+        String n = ctx._tmp.cef_name.trim();
+        if (!(n =~ /\s/)) { n = /([a-z0-9])([A-Z])/.matcher(n).replaceAll('$1-$2'); }
+        ctx.event.action = n.toLowerCase().replaceAll(/\s+/, m -> '-');
 
   # CEF extension: space-separated key=value pairs where values may themselves contain spaces.
   - kv:

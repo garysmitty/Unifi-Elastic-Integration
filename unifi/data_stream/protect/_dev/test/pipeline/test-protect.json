@@ -51,7 +51,7 @@
                 "version": "9.6.0"
             },
             "event": {
-                "action": "smartdetectzone",
+                "action": "smart-detect-zone",
                 "code": "2161",
                 "kind": "event",
                 "original": "Dec 16 19:29:50 Example Security CEF:0|Ubiquiti|UniFi Protect|7.4.118|2161|smartDetectZone|3|UNIFIcategory=detection eventId=01a2820c-779f-75e1-8877-427b3d7b6ab2 eventType=smartDetectZone category=detection severity=3 timestamp=1797478182564 msg=\"Front Door has recorded a vehicle.\"",
