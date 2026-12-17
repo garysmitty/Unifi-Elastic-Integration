@@ -830,10 +830,16 @@
             },
             "event": {
                 "action": "network-accessed",
+                "category": [
+                    "authentication"
+                ],
                 "code": "544",
                 "kind": "event",
                 "original": "<14>Dec 16 18:20:54 Example-Gateway CEF:0|Ubiquiti|UniFi Network|11.1.61|544|Network Accessed|4|UNIFIcategory=Audit UNIFIhost=Example Gateway UNIFIadmin=Alice Admin UNIFIaccessMethod=web src=192.168.1.223 UNIFIutcTime=2026-12-17T02:20:54.015Z msg=Alice Admin accessed UniFi Network using the web. Source IP: 192.168.1.223",
-                "severity": 4
+                "severity": 4,
+                "type": [
+                    "info"
+                ]
             },
             "log": {
                 "syslog": {

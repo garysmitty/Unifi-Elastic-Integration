@@ -52,6 +52,18 @@ processors:
       allow_duplicates: false
       if: ctx.observer?.name != null
 
+  # Categorization. ECS has no category for physical sensors; intrusion_detection is the closest.
+  - set:
+      tag: set_event_category
+      field: event.category
+      value: [intrusion_detection]
+      if: ctx.unifi?.category == 'detection'
+  - set:
+      tag: set_event_type
+      field: event.type
+      value: [info]
+      if: ctx.unifi?.category == 'detection'
+
   # Cleanup.
   - remove:
       tag: remove_empty_extensions

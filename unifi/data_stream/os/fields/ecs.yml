@@ -7,6 +7,8 @@
 - external: ecs
   name: event.action
 - external: ecs
+  name: event.category
+- external: ecs
   name: event.code
 - external: ecs
   name: event.duration
@@ -22,6 +24,8 @@
   name: event.severity
 - external: ecs
   name: event.start
+- external: ecs
+  name: event.type
 - external: ecs
   name: log.syslog.hostname
 - external: ecs

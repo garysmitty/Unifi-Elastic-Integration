@@ -54,6 +54,24 @@ processors:
       allow_duplicates: false
       if: ctx.observer?.ip != null
 
+  # Categorization.
+  - script:
+      tag: script_event_categorization
+      lang: painless
+      description: Set event.category and event.type from the UniFi OS event code.
+      params:
+        codes:
+          '1000': [[authentication], [info]]
+          '1005': [[configuration], [change]]
+          '1102': [[package], [change]]
+          '1103': [[configuration], [creation]]
+          '1203': [[network, session], [connection, start]]
+      source: |
+        def c = params.codes.get(ctx.event?.code);
+        if (c == null) { return; }
+        ctx.event.category = new ArrayList(c[0]);
+        ctx.event.type = new ArrayList(c[1]);
+
   # Cleanup.
   - remove:
       tag: remove_empty_extensions

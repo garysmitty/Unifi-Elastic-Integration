@@ -7,9 +7,17 @@
             },
             "event": {
                 "action": "user-connected-to-vpn",
+                "category": [
+                    "network",
+                    "session"
+                ],
                 "code": "1203",
                 "kind": "event",
-                "severity": 1
+                "severity": 1,
+                "type": [
+                    "connection",
+                    "start"
+                ]
             },
             "log": {
                 "syslog": {
@@ -43,6 +51,221 @@
                     "model": "UDMPRO",
                     "name": "Example Gateway",
                     "version": "6.0.19"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T04:01:42.109Z",
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "admin-accessed-unifi-os",
+                "category": [
+                    "authentication"
+                ],
+                "code": "1000",
+                "kind": "event",
+                "severity": 1,
+                "type": [
+                    "info"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-NVR",
+                    "priority": 14
+                }
+            },
+            "message": "Alice Admin accessed the UniFi OS using the console's IP. Source IP: 192.0.2.50",
+            "observer": {
+                "ip": [
+                    "192.0.2.30"
+                ],
+                "mac": [
+                    "00-00-5E-00-53-30"
+                ],
+                "name": "Example NVR",
+                "product": "UniFi OS",
+                "vendor": "Ubiquiti",
+                "version": "6.1.7"
+            },
+            "related": {
+                "hosts": [
+                    "Example NVR"
+                ],
+                "ip": [
+                    "192.0.2.30"
+                ],
+                "user": [
+                    "Alice Admin"
+                ]
+            },
+            "unifi": {
+                "access_method": "the console's IP",
+                "device": {
+                    "model": "UNVR",
+                    "name": "Example NVR",
+                    "version": "6.1.7"
+                }
+            },
+            "user": {
+                "name": "Alice Admin"
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T03:27:09.070Z",
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "admin-made-config-changes",
+                "category": [
+                    "configuration"
+                ],
+                "code": "1005",
+                "kind": "event",
+                "severity": 2,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-NVR",
+                    "priority": 14
+                }
+            },
+            "message": "Alice Admin changed Syslog Settings External Server setting from \"192.0.2.60:9514\" to \"192.0.2.50:9514\". Source IP: 192.0.2.50",
+            "observer": {
+                "ip": [
+                    "192.0.2.30"
+                ],
+                "mac": [
+                    "00-00-5E-00-53-30"
+                ],
+                "name": "Example NVR",
+                "product": "UniFi OS",
+                "vendor": "Ubiquiti",
+                "version": "6.1.7"
+            },
+            "related": {
+                "hosts": [
+                    "Example NVR"
+                ],
+                "ip": [
+                    "192.0.2.30"
+                ]
+            },
+            "unifi": {
+                "device": {
+                    "model": "UNVR",
+                    "name": "Example NVR",
+                    "version": "6.1.7"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T03:40:07.967Z",
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "application-updated",
+                "category": [
+                    "package"
+                ],
+                "code": "1102",
+                "kind": "event",
+                "severity": 1,
+                "type": [
+                    "change"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-NVR",
+                    "priority": 14
+                }
+            },
+            "message": "Drive has been updated to 4.6.8. Alice Admin updated Drive to 4.6.8.",
+            "observer": {
+                "ip": [
+                    "192.0.2.30"
+                ],
+                "mac": [
+                    "00-00-5E-00-53-30"
+                ],
+                "name": "Example NVR",
+                "product": "UniFi OS",
+                "vendor": "Ubiquiti",
+                "version": "6.1.7"
+            },
+            "related": {
+                "hosts": [
+                    "Example NVR"
+                ],
+                "ip": [
+                    "192.0.2.30"
+                ]
+            },
+            "unifi": {
+                "device": {
+                    "model": "UNVR",
+                    "name": "Example NVR",
+                    "version": "6.1.7"
+                }
+            }
+        },
+        {
+            "@timestamp": "2026-12-17T03:43:49.116Z",
+            "ecs": {
+                "version": "9.6.0"
+            },
+            "event": {
+                "action": "backup-created",
+                "category": [
+                    "configuration"
+                ],
+                "code": "1103",
+                "kind": "event",
+                "severity": 1,
+                "type": [
+                    "creation"
+                ]
+            },
+            "log": {
+                "syslog": {
+                    "hostname": "Example-NVR",
+                    "priority": 14
+                }
+            },
+            "message": "A scheduled UniFi backup has been created.",
+            "observer": {
+                "ip": [
+                    "192.0.2.30"
+                ],
+                "mac": [
+                    "00-00-5E-00-53-30"
+                ],
+                "name": "Example NVR",
+                "product": "UniFi OS",
+                "vendor": "Ubiquiti",
+                "version": "6.1.7"
+            },
+            "related": {
+                "hosts": [
+                    "Example NVR"
+                ],
+                "ip": [
+                    "192.0.2.30"
+                ]
+            },
+            "unifi": {
+                "device": {
+                    "model": "UNVR",
+                    "name": "Example NVR",
+                    "version": "6.1.7"
                 }
             }
         },

@@ -365,6 +365,19 @@ processors:
       tag: pipeline_client
       name: '{{ IngestPipeline "client" }}'
       if: ctx.unifi?.category == 'Client Devices'
+  - script:
+      tag: script_audit_categorization
+      lang: painless
+      description: Set event.category and event.type for Audit events from the UniFi event code.
+      if: ctx.unifi?.category == 'Audit'
+      params:
+        codes:
+          '544': [[authentication], [info]]
+      source: |
+        def c = params.codes.get(ctx.event?.code);
+        if (c == null) { return; }
+        ctx.event.category = new ArrayList(c[0]);
+        ctx.event.type = new ArrayList(c[1]);
 
   # Cleanup. UniFi OS and UniFi Protect events are then rerouted by routing_rules.yml, which
   # Fleet appends to this pipeline as reroute processors.
