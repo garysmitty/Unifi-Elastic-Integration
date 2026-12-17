@@ -54,6 +54,37 @@ processors:
       allow_duplicates: false
       if: ctx.observer?.ip != null
 
+  # UniFi OS sends the admin and their source IP only in msg, e.g.
+  # "Alice changed Syslog Settings Mode setting from ... Source IP: 192.0.2.50".
+  - grok:
+      tag: grok_message_source_ip
+      field: message
+      patterns:
+        - 'Source IP: %{IP:source.ip}\.?$'
+      if: ctx.source?.ip == null && ctx.message instanceof String
+      ignore_failure: true
+  - grok:
+      tag: grok_message_user
+      field: message
+      patterns:
+        - '^%{DATA:user.name} changed '
+        - '^%{DATA:user.name} connected to '
+        - '\. %{DATA:user.name} updated '
+      if: ctx.user?.name == null && ctx.message instanceof String && ['1005', '1102', '1203'].contains(ctx.event?.code)
+      ignore_failure: true
+  - append:
+      tag: append_related_ip_source
+      field: related.ip
+      value: '{{{source.ip}}}'
+      allow_duplicates: false
+      if: ctx.source?.ip != null
+  - append:
+      tag: append_related_user
+      field: related.user
+      value: '{{{user.name}}}'
+      allow_duplicates: false
+      if: ctx.user?.name != null
+
   # Categorization.
   - script:
       tag: script_event_categorization

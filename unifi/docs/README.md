@@ -369,7 +369,7 @@ An example event for `network` looks as following:
 
 #### os
 
-The `os` data stream provides UniFi OS events. The console that sent the event is in `observer.*` and `unifi.device.*`.
+The `os` data stream provides UniFi OS events. The console that sent the event is in `observer.*` and `unifi.device.*`. UniFi OS sends the admin and their source IP only in the message, so they are parsed from it into `user.name` and `source.ip`.
 
 ##### os fields
 

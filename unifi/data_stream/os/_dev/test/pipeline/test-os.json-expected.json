@@ -44,6 +44,9 @@
                 ],
                 "ip": [
                     "203.0.113.10"
+                ],
+                "user": [
+                    "Alice Admin"
                 ]
             },
             "unifi": {
@@ -52,6 +55,9 @@
                     "name": "Example Gateway",
                     "version": "6.0.19"
                 }
+            },
+            "user": {
+                "name": "Alice Admin"
             }
         },
         {
@@ -95,11 +101,15 @@
                     "Example NVR"
                 ],
                 "ip": [
-                    "192.0.2.30"
+                    "192.0.2.30",
+                    "192.0.2.50"
                 ],
                 "user": [
                     "Alice Admin"
                 ]
+            },
+            "source": {
+                "ip": "192.0.2.50"
             },
             "unifi": {
                 "access_method": "the console's IP",
@@ -154,8 +164,15 @@
                     "Example NVR"
                 ],
                 "ip": [
-                    "192.0.2.30"
+                    "192.0.2.30",
+                    "192.0.2.50"
+                ],
+                "user": [
+                    "Alice Admin"
                 ]
+            },
+            "source": {
+                "ip": "192.0.2.50"
             },
             "unifi": {
                 "device": {
@@ -163,6 +180,9 @@
                     "name": "Example NVR",
                     "version": "6.1.7"
                 }
+            },
+            "user": {
+                "name": "Alice Admin"
             }
         },
         {
@@ -207,6 +227,9 @@
                 ],
                 "ip": [
                     "192.0.2.30"
+                ],
+                "user": [
+                    "Alice Admin"
                 ]
             },
             "unifi": {
@@ -215,6 +238,9 @@
                     "name": "Example NVR",
                     "version": "6.1.7"
                 }
+            },
+            "user": {
+                "name": "Alice Admin"
             }
         },
         {
