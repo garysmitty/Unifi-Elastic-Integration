@@ -212,12 +212,14 @@
             "message": "Synthetic event with values that do not convert.",
             "observer": {
                 "product": "UniFi OS",
-                "vendor": "Ubiquiti"
+                "vendor": "Ubiquiti",
+                "name": "Example Console"
             },
             "unifi": {
                 "extensions": {
                     "UNIFIdeviceMac": "not-a-mac",
-                    "UNIFIsomeKey": "some value"
+                    "UNIFIsomeKey": "some value",
+                    "UNIFIdeviceName": "Renamed Console"
                 }
             }
         }

@@ -369,7 +369,7 @@ An example event for `network` looks as following:
 
 #### os
 
-The `os` data stream provides UniFi OS events. The console that sent the event is in `observer.*` and `unifi.device.*`. UniFi OS sends the admin and their source IP only in the message, so they are parsed from it into `user.name` and `source.ip`, and `source.ip` is enriched with GeoIP and ASN data in `source.geo.*` and `source.as.*`.
+The `os` data stream provides UniFi OS events. The console that sent the event is in `observer.*`, and its model in `unifi.console.model`. UniFi OS sends the admin and their source IP only in the message, so they are parsed from it into `user.name` and `source.ip`, and `source.ip` is enriched with GeoIP and ASN data in `source.geo.*` and `source.as.*`.
 
 ##### os fields
 
@@ -428,9 +428,7 @@ The `os` data stream provides UniFi OS events. The console that sent the event i
 | tags | List of keywords used to tag each event. | keyword |
 | unifi.access_method | How an admin accessed UniFi OS, such as the console's IP. | keyword |
 | unifi.category | UniFi event category, such as VPN, Client Devices or Audit. | keyword |
-| unifi.device.model | Model of the UniFi console, such as UDMPRO. | keyword |
-| unifi.device.name | Name of the UniFi console. | keyword |
-| unifi.device.version | UniFi OS version of the console. | keyword |
+| unifi.console.model | Model of the UniFi console, such as UDMPRO. | keyword |
 | unifi.extensions | CEF extension fields that are not mapped by this integration. | flattened |
 | unifi.wan_id | Identifier of the gateway WAN interface the event relates to, such as WAN1. | keyword |
 | user.name | Short name or login of the user. | keyword |

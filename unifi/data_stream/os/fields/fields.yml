@@ -1,19 +1,13 @@
 - name: unifi
   type: group
   fields:
-    - name: device
+    - name: console
       type: group
-      description: The UniFi console that sent the event.
+      description: The UniFi console that sent the event. Its name, version, IP and MAC are in observer.*.
       fields:
-        - name: name
-          type: keyword
-          description: Name of the UniFi console.
         - name: model
           type: keyword
           description: Model of the UniFi console, such as UDMPRO.
-        - name: version
-          type: keyword
-          description: UniFi OS version of the console.
     - name: access_method
       type: keyword
       description: How an admin accessed UniFi OS, such as the console's IP.

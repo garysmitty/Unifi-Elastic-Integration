@@ -50,10 +50,8 @@
                 ]
             },
             "unifi": {
-                "device": {
-                    "model": "UDMPRO",
-                    "name": "Example Gateway",
-                    "version": "6.0.19"
+                "console": {
+                    "model": "UDMPRO"
                 }
             },
             "user": {
@@ -131,10 +129,8 @@
             },
             "unifi": {
                 "access_method": "the console's IP",
-                "device": {
-                    "model": "UNVR",
-                    "name": "Example NVR",
-                    "version": "6.1.7"
+                "console": {
+                    "model": "UNVR"
                 }
             },
             "user": {
@@ -193,10 +189,8 @@
                 "ip": "192.0.2.50"
             },
             "unifi": {
-                "device": {
-                    "model": "UNVR",
-                    "name": "Example NVR",
-                    "version": "6.1.7"
+                "console": {
+                    "model": "UNVR"
                 }
             },
             "user": {
@@ -251,10 +245,8 @@
                 ]
             },
             "unifi": {
-                "device": {
-                    "model": "UNVR",
-                    "name": "Example NVR",
-                    "version": "6.1.7"
+                "console": {
+                    "model": "UNVR"
                 }
             },
             "user": {
@@ -306,10 +298,8 @@
                 ]
             },
             "unifi": {
-                "device": {
-                    "model": "UNVR",
-                    "name": "Example NVR",
-                    "version": "6.1.7"
+                "console": {
+                    "model": "UNVR"
                 }
             }
         },
@@ -322,12 +312,14 @@
             },
             "message": "Synthetic event with values that do not convert.",
             "observer": {
+                "name": "Example Console",
                 "product": "UniFi OS",
                 "vendor": "Ubiquiti"
             },
             "unifi": {
                 "extensions": {
                     "UNIFIdeviceMac": "not-a-mac",
+                    "UNIFIdeviceName": "Renamed Console",
                     "UNIFIsomeKey": "some value"
                 }
             }
